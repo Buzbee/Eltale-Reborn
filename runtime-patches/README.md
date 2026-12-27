@@ -1,0 +1,12 @@
+# Changes to rt64 and plume
+
+`apply.cmake` applies these to `lib/rt64` and to plume (rt64's own submodule) when CMake configures, in order of name. Doing
+it again changes nothing.
+
+- `rt64-1-stereoscopic-3d.patch`: stereoscopic 3D, from Rayman 2: Recompiled's (its `rt64-4` to `rt64-11`), made over this
+  project's rt64: a second pass per frame for the other eye, the per-eye projections (a perspective projection is the world,
+  an orthographic one the HUD, the menus and the transitions), the compose shader that packs the pair into the display's
+  layout, the depth sampler behind Auto Convergence and the Leia SR weaver (loaded at run time from `sm64_leia_sr.dll`, if
+  it is there). The options are `src/game/stereo.cpp`'s.
+- `plume-1-image-to-buffer-readback.patch`: image to buffer copies on Vulkan, which the depth sampler reads the depth with
+  (Direct3D 12 does it already).

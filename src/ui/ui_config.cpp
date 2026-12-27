@@ -1,10 +1,12 @@
 #include <algorithm>
+#include <cstdio>
 
 #include "recomp_ui.h"
 #include "recomp_input.h"
 #include "zelda_sound.h"
 #include "zelda_config.h"
 #include "zelda_debug.h"
+#include "zelda_stereo.h"
 #include "zelda_render.h"
 #include "zelda_support.h"
 #include "promptfont.h"
@@ -176,8 +178,16 @@ void close_config_menu_impl() {
 extern SDL_Window* window;
 #endif
 
+// Whether the menu's graphics or stereoscopic 3D options differ from the ones in force.
+static bool options_differ() {
+    return (ultramodern::renderer::get_graphics_config() != new_options) || zelda64::stereo::changed();
+}
+
 void apply_graphics_config(void) {
     ultramodern::renderer::set_graphics_config(new_options);
+    if (zelda64::stereo::changed()) {
+        zelda64::stereo::apply();
+    }
 #if defined(__linux__) // TODO: Remove once RT64 gets native fullscreen support on Linux
     if (new_options.wm_option == ultramodern::renderer::WindowMode::Fullscreen) {
         SDL_SetWindowFullscreen(window,SDL_WINDOW_FULLSCREEN_DESKTOP);
@@ -188,7 +198,7 @@ void apply_graphics_config(void) {
 }
 
 void close_config_menu() {
-    if (ultramodern::renderer::get_graphics_config() != new_options) {
+    if (options_differ()) {
         recompui::open_choice_prompt(
             "Graphics options have changed",
             "Would you like to apply or discard the changes?",
@@ -201,6 +211,7 @@ void close_config_menu() {
             },
             []() {
                 new_options = ultramodern::renderer::get_graphics_config();
+                zelda64::stereo::revert();
                 graphics_model_handle.DirtyAllVariables();
                 close_config_menu_impl();
             },
@@ -923,6 +934,74 @@ public:
                 graphics_model_handle.DirtyVariable("options_changed");
                 graphics_model_handle.DirtyVariable("rt_upscaler_sharpness");
             });
+        // Stereoscopic 3D (src/game/stereo.cpp): its options are not the graphics config's, so they are bound to its own.
+        {
+            using zelda64::stereo::pending;
+            const auto dirty = [](const char* name) {
+                graphics_model_handle.DirtyVariable(name);
+                graphics_model_handle.DirtyVariable("options_changed");
+            };
+            constructor.BindFunc("stereo_mode",
+                [](Rml::Variant& out) { out = int(pending().mode); },
+                [dirty](const Rml::Variant& in) {
+                    uint32_t count = 0;
+                    zelda64::stereo::modes(&count);
+                    pending().mode = uint32_t(std::clamp(in.Get<int>(), 0, int(count) - 1));
+                    dirty("stereo_mode");
+                    dirty("stereo_mode_label");
+                    dirty("stereo_on");
+                });
+            constructor.BindFunc("stereo_mode_max",
+                [](Rml::Variant& out) {
+                    uint32_t count = 0;
+                    zelda64::stereo::modes(&count);
+                    out = int(count) - 1;
+                });
+            constructor.BindFunc("stereo_mode_label",
+                [](Rml::Variant& out) {
+                    uint32_t count = 0;
+                    const zelda64::stereo::ModeInfo* modes = zelda64::stereo::modes(&count);
+                    out = Rml::String(modes[std::min(pending().mode, count - 1)].label);
+                });
+            constructor.BindFunc("stereo_on",
+                [](Rml::Variant& out) { out = pending().mode != 0; });
+            constructor.BindFunc("stereo_separation",
+                [](Rml::Variant& out) { out = pending().separation; },
+                [dirty](const Rml::Variant& in) { pending().separation = std::clamp(in.Get<int>(), 0, 50); dirty("stereo_separation"); });
+            constructor.BindFunc("stereo_convergence",
+                [](Rml::Variant& out) { out = pending().convergence; },
+                [dirty](const Rml::Variant& in) { pending().convergence = std::clamp(in.Get<int>(), 1, 500); dirty("stereo_convergence"); dirty("stereo_convergence_label"); });
+            constructor.BindFunc("stereo_convergence_label",
+                [](Rml::Variant& out) {
+                    char text[16];
+                    std::snprintf(text, sizeof(text), "%.1f", pending().convergence / 10.0);
+                    out = Rml::String(text);
+                });
+            constructor.BindFunc("stereo_hud_depth",
+                [](Rml::Variant& out) { out = pending().hud_depth; },
+                [dirty](const Rml::Variant& in) { pending().hud_depth = std::clamp(in.Get<int>(), -100, 100); dirty("stereo_hud_depth"); });
+            constructor.BindFunc("stereo_auto_convergence",
+                [](Rml::Variant& out) { out = Rml::String(pending().auto_convergence ? "On" : "Off"); },
+                [dirty](const Rml::Variant& in) { pending().auto_convergence = in.Get<Rml::String>() == "On"; dirty("stereo_auto_convergence"); });
+            constructor.BindFunc("stereo_comfort_target",
+                [](Rml::Variant& out) { out = pending().comfort_target; },
+                [dirty](const Rml::Variant& in) { pending().comfort_target = std::clamp(in.Get<int>(), -20, 30); dirty("stereo_comfort_target"); });
+            constructor.BindFunc("stereo_ghost_contrast",
+                [](Rml::Variant& out) { out = pending().ghost_contrast; },
+                [dirty](const Rml::Variant& in) { pending().ghost_contrast = std::clamp(in.Get<int>(), 50, 100); dirty("stereo_ghost_contrast"); });
+            constructor.BindFunc("stereo_ghost_black_floor",
+                [](Rml::Variant& out) { out = pending().ghost_black_floor; },
+                [dirty](const Rml::Variant& in) { pending().ghost_black_floor = std::clamp(in.Get<int>(), 0, 20); dirty("stereo_ghost_black_floor"); });
+            constructor.BindFunc("stereo_gamma",
+                [](Rml::Variant& out) { out = pending().gamma; },
+                [dirty](const Rml::Variant& in) { pending().gamma = std::clamp(in.Get<int>(), 100, 200); dirty("stereo_gamma"); dirty("stereo_gamma_label"); });
+            constructor.BindFunc("stereo_gamma_label",
+                [](Rml::Variant& out) {
+                    char text[16];
+                    std::snprintf(text, sizeof(text), "%.2f", pending().gamma / 100.0);
+                    out = Rml::String(text);
+                });
+        }
         constructor.BindFunc("rr_manual_value",
             [](Rml::Variant& out) {
                 out = new_options.rr_manual_value;
@@ -952,7 +1031,7 @@ public:
 
         constructor.BindFunc("options_changed",
             [](Rml::Variant& out) {
-                out = (ultramodern::renderer::get_graphics_config() != new_options);
+                out = options_differ();
             });
         constructor.BindFunc("ds_info",
             [](Rml::Variant& out) {
@@ -1389,6 +1468,7 @@ void recompui::update_supported_options() {
     sample_positions_supported = zelda64::renderer::RT64SamplePositionsSupported();
     
     new_options = ultramodern::renderer::get_graphics_config();
+    zelda64::stereo::revert();
 
     graphics_model_handle.DirtyAllVariables();
 }

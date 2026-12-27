@@ -381,8 +381,8 @@
                                 data-checked="object_culling_option"
                                 value="Off"
                                 id="culling_off"
-                                style="nav-up: #water_off; nav-down: #apply_button"
-                                data-style-nav-down="advanced_lighting_option == 'On' ? '#fog_off' : '#apply_button'"
+                                style="nav-up: #water_off; nav-down: #stereo_mode_input"
+                                data-style-nav-down="advanced_lighting_option == 'On' ? '#fog_off' : '#stereo_mode_input'"
                             />
                             <label class="config-option__tab-label" for="culling_off">Off</label>
                             <input type="radio"
@@ -392,8 +392,8 @@
                                 data-checked="object_culling_option"
                                 value="On"
                                 id="culling_on"
-                                style="nav-up: #water_on; nav-down: #apply_button"
-                                data-style-nav-down="advanced_lighting_option == 'On' ? '#fog_on' : '#apply_button'"
+                                style="nav-up: #water_on; nav-down: #stereo_mode_input"
+                                data-style-nav-down="advanced_lighting_option == 'On' ? '#fog_on' : '#stereo_mode_input'"
                             />
                             <label class="config-option__tab-label" for="culling_on">On</label>
                         </div>
@@ -663,12 +663,192 @@
                                 type="range"
                                 min="0"
                                 max="100"
-                                style="flex: 1; margin: 0dp; nav-up: #quality_native; nav-down: #apply_button;"
+                                style="flex: 1; margin: 0dp; nav-up: #quality_native; nav-down: #stereo_mode_input;"
                                 data-value="rt_upscaler_sharpness"
                             />
                         </div>
                     </div>
 
+
+                    <div class="config-option" data-event-mouseover="set_cur_config_index(30)">
+                        <label class="config-option__title">Stereoscopic 3D</label>
+                        <div class="config-option__range-wrapper config-option__list">
+                            <label class="config-option__range-label">{{stereo_mode_label}}</label>
+                            <input
+                                data-event-blur="set_cur_config_index(-1)"
+                                data-event-focus="set_cur_config_index(30)"
+                                class="nav-vert"
+                                id="stereo_mode_input"
+                                type="range"
+                                min="0"
+                                data-attr-max="stereo_mode_max"
+                                step="1"
+                                style="flex: 1; margin: 0dp; nav-up: #culling_off; nav-down: #apply_button;"
+                                data-style-nav-up="advanced_lighting_option == 'On' ? '#sharpness_input' : '#culling_off'"
+                                data-style-nav-down="stereo_on ? '#stereo_separation_input' : '#apply_button'"
+                                data-value="stereo_mode"
+                            />
+                        </div>
+                    </div>
+
+                    <div class="config-option" data-if="stereo_on" data-event-mouseover="set_cur_config_index(31)">
+                        <label class="config-option__title">Stereo Separation</label>
+                        <div class="config-option__range-wrapper config-option__list">
+                            <label class="config-option__range-label">{{stereo_separation}}</label>
+                            <input
+                                data-event-blur="set_cur_config_index(-1)"
+                                data-event-focus="set_cur_config_index(31)"
+                                class="nav-vert"
+                                id="stereo_separation_input"
+                                type="range"
+                                min="0"
+                                max="50"
+                                step="1"
+                                style="flex: 1; margin: 0dp; nav-up: #stereo_mode_input; nav-down: #stereo_convergence_input;"
+                                data-value="stereo_separation"
+                            />
+                        </div>
+                    </div>
+
+                    <div class="config-option" data-if="stereo_on" data-event-mouseover="set_cur_config_index(32)">
+                        <label class="config-option__title">Stereo Convergence</label>
+                        <div class="config-option__range-wrapper config-option__list">
+                            <label class="config-option__range-label">{{stereo_convergence_label}}</label>
+                            <input
+                                data-event-blur="set_cur_config_index(-1)"
+                                data-event-focus="set_cur_config_index(32)"
+                                class="nav-vert"
+                                id="stereo_convergence_input"
+                                type="range"
+                                min="1"
+                                max="500"
+                                step="1"
+                                style="flex: 1; margin: 0dp; nav-up: #stereo_separation_input; nav-down: #stereo_hud_input;"
+                                data-value="stereo_convergence"
+                            />
+                        </div>
+                    </div>
+
+                    <div class="config-option" data-if="stereo_on" data-event-mouseover="set_cur_config_index(33)">
+                        <label class="config-option__title">HUD Depth</label>
+                        <div class="config-option__range-wrapper config-option__list">
+                            <label class="config-option__range-label">{{stereo_hud_depth}}%</label>
+                            <input
+                                data-event-blur="set_cur_config_index(-1)"
+                                data-event-focus="set_cur_config_index(33)"
+                                class="nav-vert"
+                                id="stereo_hud_input"
+                                type="range"
+                                min="-100"
+                                max="100"
+                                step="1"
+                                style="flex: 1; margin: 0dp; nav-up: #stereo_convergence_input; nav-down: #auto_conv_off;"
+                                data-value="stereo_hud_depth"
+                            />
+                        </div>
+                    </div>
+
+                    <div class="config-option" data-if="stereo_on" data-event-mouseover="set_cur_config_index(34)">
+                        <label class="config-option__title">Auto Convergence</label>
+                        <div class="config-option__list">
+                            <input type="radio"
+                                data-event-blur="set_cur_config_index(-1)"
+                                data-event-focus="set_cur_config_index(34)"
+                                name="stereoautoconv"
+                                data-checked="stereo_auto_convergence"
+                                value="Off"
+                                id="auto_conv_off"
+                                style="nav-up: #stereo_hud_input; nav-down: #stereo_ghost_contrast_input"
+                            />
+                            <label class="config-option__tab-label" for="auto_conv_off">Off</label>
+                            <input type="radio"
+                                data-event-blur="set_cur_config_index(-1)"
+                                data-event-focus="set_cur_config_index(34)"
+                                name="stereoautoconv"
+                                data-checked="stereo_auto_convergence"
+                                value="On"
+                                id="auto_conv_on"
+                                style="nav-up: #stereo_hud_input; nav-down: #stereo_comfort_input"
+                            />
+                            <label class="config-option__tab-label" for="auto_conv_on">On</label>
+                        </div>
+                    </div>
+
+                    <div class="config-option" data-if="stereo_on && stereo_auto_convergence == 'On'" data-event-mouseover="set_cur_config_index(35)">
+                        <label class="config-option__title">Comfort Target</label>
+                        <div class="config-option__range-wrapper config-option__list">
+                            <label class="config-option__range-label">{{stereo_comfort_target}}</label>
+                            <input
+                                data-event-blur="set_cur_config_index(-1)"
+                                data-event-focus="set_cur_config_index(35)"
+                                class="nav-vert"
+                                id="stereo_comfort_input"
+                                type="range"
+                                min="-20"
+                                max="30"
+                                step="1"
+                                style="flex: 1; margin: 0dp; nav-up: #auto_conv_on; nav-down: #stereo_ghost_contrast_input;"
+                                data-value="stereo_comfort_target"
+                            />
+                        </div>
+                    </div>
+
+                    <div class="config-option" data-if="stereo_on" data-event-mouseover="set_cur_config_index(36)">
+                        <label class="config-option__title">Ghost Reduction: Contrast</label>
+                        <div class="config-option__range-wrapper config-option__list">
+                            <label class="config-option__range-label">{{stereo_ghost_contrast}}%</label>
+                            <input
+                                data-event-blur="set_cur_config_index(-1)"
+                                data-event-focus="set_cur_config_index(36)"
+                                class="nav-vert"
+                                id="stereo_ghost_contrast_input"
+                                type="range"
+                                min="50"
+                                max="100"
+                                step="1"
+                                style="flex: 1; margin: 0dp; nav-up: #auto_conv_off; nav-down: #stereo_ghost_floor_input;"
+                                data-value="stereo_ghost_contrast"
+                            />
+                        </div>
+                    </div>
+
+                    <div class="config-option" data-if="stereo_on" data-event-mouseover="set_cur_config_index(37)">
+                        <label class="config-option__title">Ghost Reduction: Black Floor</label>
+                        <div class="config-option__range-wrapper config-option__list">
+                            <label class="config-option__range-label">{{stereo_ghost_black_floor}}%</label>
+                            <input
+                                data-event-blur="set_cur_config_index(-1)"
+                                data-event-focus="set_cur_config_index(37)"
+                                class="nav-vert"
+                                id="stereo_ghost_floor_input"
+                                type="range"
+                                min="0"
+                                max="20"
+                                step="1"
+                                style="flex: 1; margin: 0dp; nav-up: #stereo_ghost_contrast_input; nav-down: #stereo_gamma_input;"
+                                data-value="stereo_ghost_black_floor"
+                            />
+                        </div>
+                    </div>
+
+                    <div class="config-option" data-if="stereo_on" data-event-mouseover="set_cur_config_index(38)">
+                        <label class="config-option__title">3D Gamma</label>
+                        <div class="config-option__range-wrapper config-option__list">
+                            <label class="config-option__range-label">{{stereo_gamma_label}}</label>
+                            <input
+                                data-event-blur="set_cur_config_index(-1)"
+                                data-event-focus="set_cur_config_index(38)"
+                                class="nav-vert"
+                                id="stereo_gamma_input"
+                                type="range"
+                                min="100"
+                                max="200"
+                                step="5"
+                                style="flex: 1; margin: 0dp; nav-up: #stereo_ghost_floor_input; nav-down: #apply_button;"
+                                data-value="stereo_gamma"
+                            />
+                        </div>
+                    </div>
                 </div>
                 <div class="config__wrapper">
                     <p data-if="cur_config_index == 0">
@@ -743,6 +923,33 @@
                     <p data-if="cur_config_index == 14">
                         How much detail is sharpened after upscaling.
                     </p>
+                    <p data-if="cur_config_index == 30">
+                        Renders the world from two viewpoints and packs them into a single frame for stereo-capable displays. <b>SbS</b> and <b>TaB</b> are for 3D TVs, VR injectors and AR glasses. <b>SbS (Full)</b> gives each eye a whole half of the window at its own shape instead of squeezing it. <b>RowInt</b>, <b>ColInt</b> and <b>Checker</b> alternate the eyes per row, column or pixel cell for passive 3D displays. <b>Anaglyph</b> is for red/cyan glasses. <b>Cross-eye</b> is side by side with the eyes swapped, for free viewing. <b>Leia SR</b> weaves the two views for a Leia Simulated Reality display and needs its SR Platform and <b>sm64_leia_sr.dll</b> next to the game, or it shows side by side. Stereo rendering roughly doubles the GPU cost. MSAA is turned off while stereo is on.
+                    </p>
+                    <p data-if="cur_config_index == 31">
+                        Controls depth strength: how far apart the two eyes see the horizon, as a fraction of the screen width. Each point is 0.2% of the screen. Lower is more comfortable.
+                    </p>
+                    <p data-if="cur_config_index == 32">
+                        Sets the distance to the zero-parallax plane, where geometry sits exactly on the screen. Lower values bring the plane toward the camera so more of the scene pops out of the display; higher values push the scene behind it.
+                    </p>
+                    <p data-if="cur_config_index == 33">
+                        Where the HUD, the dialogs and the text sit in stereo space. <b>0</b> places them flat on the screen plane. Negative values push them behind the screen, positive values bring them in front of it.
+                    </p>
+                    <p data-if="cur_config_index == 34">
+                        Measures the nearest thing on screen every frame and pulls the screen plane in when it would pop out further than the Comfort Target allows. Stereo Convergence stays the farthest the plane goes.
+                    </p>
+                    <p data-if="cur_config_index == 35">
+                        How far the nearest thing on screen may pop out before Auto Convergence pulls the screen plane in, in tenths of a percent of the screen width.
+                    </p>
+                    <p data-if="cur_config_index == 36">
+                        Reduces ghosting, a faint copy of the other eye bleeding through, by squeezing the image's contrast before it reaches the display. <b>100%</b> is off; try 90%.
+                    </p>
+                    <p data-if="cur_config_index == 37">
+                        Raises the black level, leaving white alone, for displays that cancel crosstalk by subtracting part of the other eye. <b>0%</b> is off.
+                    </p>
+                    <p data-if="cur_config_index == 38">
+                        Brightens the picture to make up for the light 3D glasses take away. <b>1.00</b> is off; around 1.20 to 1.30 suits most passive displays.
+                    </p>
                 </div>
             </div>
             <div class="config__footer">
@@ -755,8 +962,8 @@
                         data-attrif-disabled="!options_changed"
                         onclick="apply_options"
                         id="apply_button"
-                        style="nav-up:#culling_off"
-                        data-style-nav-up="advanced_lighting_option == 'On' ? '#sharpness_input' : '#culling_off'"
+                        style="nav-up:#stereo_mode_input"
+                        data-style-nav-up="stereo_on ? '#stereo_gamma_input' : '#stereo_mode_input'"
                     >
                         <div class="button__label">Apply<span class="prompt-font-sm">{{gfx_help__apply}}</span></div>
                     </button>

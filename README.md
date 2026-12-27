@@ -24,6 +24,10 @@ Graphics, audio, controls, and mods are in the in-game menus, with a mouse, a ke
 
 Path traced lighting (optional, needs a GPU with hardware ray tracing) adds bounced light, ray traced shadows and reflections, and glowing light sources. The Light Samples, Denoiser and Light Accumulation settings trade performance for image quality, and AMD FSR 3 upscaling (FSR 1 as a fallback) boosts performance.
 
+## Stereoscopic 3D
+
+The graphics menu has Stereoscopic 3D options, off by default: the world drawn once per eye and packed for the display (side by side, side by side full, top and bottom, cross-eyed, interlaced rows or columns, checkerboard, red/cyan anaglyph, or a Leia SR display on Windows), with Separation, Convergence, HUD Depth, Auto Convergence and options to reduce ghosting. Stereo drawing roughly doubles the GPU cost and turns MSAA off while it is on. The settings are saved in `stereo.json` next to the other settings. The changes to RT64 are in `runtime-patches/`.
+
 ## Controls
 
 The controls menu has two styles, Classic and Modern, and each keeps its own bindings. Classic is the default and plays as before.

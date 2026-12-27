@@ -49,6 +49,32 @@ static uint8_t IMEM[0x1000];
 namespace {
 extern "C" int recomp_smooth_transparency;
 
+// Stereo state pushed by zelda64::renderer::set_stereo_config() and consumed on the graphics thread. Each atomic lands
+// coherently without a mutex.
+//   stereo_config_packed:
+//     bits [15:0]  separation slider (0..50)
+//     bits [31:16] convergence in tenths (1..500)
+//     bits [47:32] mode (StereoMode enum value)
+//     bits [63:48] HUD depth slider (0..100)
+//   stereo_auto_packed:
+//     bits [7:0]   comfort target biased by +50
+//     bit  [8]     auto convergence
+//     bits [16:9]  ghost contrast (100 = off)
+//     bits [24:17] ghost black floor (0 = off)
+//     bits [31:25] 3D gamma in hundredths above 1.00 (0 = off)
+// The second starts at its no-op values (contrast 100, comfort target 0).
+static std::atomic<uint64_t> stereo_config_packed{0};
+static std::atomic<uint32_t> stereo_auto_packed{(100u << 9) | 50u};
+
+// Graphics thread only.
+static bool stereo_active = false;
+static uint64_t stereo_applied_config = UINT64_MAX;
+static uint32_t stereo_applied_auto = UINT32_MAX;
+
+static RT64::UserConfiguration::StereoMode unpack_stereo_mode(uint64_t packed) {
+    return static_cast<RT64::UserConfiguration::StereoMode>((packed >> 32) & 0xFFFFu);
+}
+
 std::atomic<bool> object_culling_enabled{ true };
 
 // Rodata the game's culling tests read, each read by a single function, so they can be overwritten in RDRAM.
@@ -331,7 +357,10 @@ void set_application_user_config(RT64::Application* application, const ultramode
     }
 
     application->userConfig.aspectRatio = to_rt64(config.ar_option);
-    application->userConfig.antialiasing = to_rt64(config.msaa_option);
+    // MSAA is incompatible with stereo: the right eye would never be rendered and the auto convergence depth sampler skips
+    // multisampled targets.
+    application->userConfig.antialiasing = stereo_active ?
+        RT64::UserConfiguration::Antialiasing::None : to_rt64(config.msaa_option);
     application->userConfig.refreshRate = to_rt64(config.rr_option);
     application->userConfig.refreshRateTarget = config.rr_manual_value;
     application->userConfig.internalColorFormat = to_rt64(config.hpfb_option);
@@ -451,6 +480,9 @@ zelda64::renderer::RT64Context::RT64Context(uint8_t* rdram, ultramodern::rendere
 
     // Set initial user config settings based on the current settings.
     auto& cur_config = ultramodern::renderer::get_graphics_config();
+    stereo_active = unpack_stereo_mode(stereo_config_packed.load()) != RT64::UserConfiguration::StereoMode::Off;
+    stereo_applied_config = UINT64_MAX;
+    stereo_applied_auto = UINT32_MAX;
     set_application_user_config(app.get(), cur_config);
     app->userConfig.developerMode = debug;
     // Force gbi depth branches to prevent LODs from kicking in.
@@ -510,8 +542,67 @@ zelda64::renderer::RT64Context::RT64Context(uint8_t* rdram, ultramodern::rendere
 
 zelda64::renderer::RT64Context::~RT64Context() = default;
 
+static void apply_pending_stereo_config(RT64::Application *app) {
+    const uint64_t packed = stereo_config_packed.load();
+    const uint32_t auto_packed = stereo_auto_packed.load();
+    if ((packed == stereo_applied_config) && (auto_packed == stereo_applied_auto)) {
+        return;
+    }
+
+    const RT64::UserConfiguration::StereoMode mode = unpack_stereo_mode(packed);
+    const uint32_t convergence = static_cast<uint32_t>((packed >> 16) & 0xFFFFu);
+    app->userConfig.stereoMode = mode;
+    app->userConfig.stereoSeparation = static_cast<uint32_t>(packed & 0xFFFFu);
+    app->userConfig.stereoConvergence = convergence;
+    app->userConfig.stereoConvergenceManual = convergence;
+    app->userConfig.stereoHudDepth = static_cast<uint32_t>((packed >> 48) & 0xFFFFu);
+    app->userConfig.stereoComfortTarget = int32_t(auto_packed & 0xFFu) - 50;
+    app->userConfig.stereoAutoConvergence = (auto_packed >> 8) & 1u;
+    app->userConfig.stereoGhostContrast = (auto_packed >> 9) & 0xFFu;
+    app->userConfig.stereoGhostBlackFloor = (auto_packed >> 17) & 0xFFu;
+    app->userConfig.stereoGamma = 100u + ((auto_packed >> 25) & 0x7Fu);
+
+    // Turn MSAA off while stereo is on and restore the user's choice afterwards.
+    stereo_active = mode != RT64::UserConfiguration::StereoMode::Off;
+    const RT64::UserConfiguration::Antialiasing antialiasing = stereo_active ?
+        RT64::UserConfiguration::Antialiasing::None :
+        to_rt64(ultramodern::renderer::get_graphics_config().msaa_option);
+    const bool msaa_changed = antialiasing != app->userConfig.antialiasing;
+    app->userConfig.antialiasing = antialiasing;
+
+    // Stereo alone doesn't change the layout of render targets, so framebuffers are only discarded along with a change of
+    // sample count.
+    app->updateUserConfig(msaa_changed);
+    if (msaa_changed) {
+        app->updateMultisampling();
+    }
+
+    stereo_applied_config = packed;
+    stereo_applied_auto = auto_packed;
+}
+
+void zelda64::renderer::set_stereo_config(RT64::UserConfiguration::StereoMode mode, uint32_t separation, uint32_t convergence, uint32_t hudDepth, bool autoConvergence,
+    uint32_t comfortTargetBiased, uint32_t ghostContrast, uint32_t ghostBlackFloor, uint32_t stereoGamma) {
+    separation = std::clamp<uint32_t>(separation, 0, 50);
+    convergence = std::clamp<uint32_t>(convergence, 1, 500);
+    hudDepth = std::clamp<uint32_t>(hudDepth, 0, 100);
+    comfortTargetBiased = std::clamp<uint32_t>(comfortTargetBiased, 0, 110);
+    ghostContrast = std::clamp<uint32_t>(ghostContrast, 0, 100);
+    ghostBlackFloor = std::clamp<uint32_t>(ghostBlackFloor, 0, 100);
+    stereoGamma = std::clamp<uint32_t>(stereoGamma, 100, 200);
+
+    stereo_config_packed.store(
+        (static_cast<uint64_t>(hudDepth) << 48) |
+        (static_cast<uint64_t>(static_cast<uint32_t>(mode) & 0xFFFFu) << 32) |
+        (static_cast<uint64_t>(convergence) << 16) |
+        static_cast<uint64_t>(separation));
+    stereo_auto_packed.store(comfortTargetBiased | (autoConvergence ? (1u << 8) : 0u) |
+        (ghostContrast << 9) | (ghostBlackFloor << 17) | ((stereoGamma - 100u) << 25));
+}
+
 void zelda64::renderer::RT64Context::send_dl(const OSTask* task) {
     check_texture_pack_actions();
+    apply_pending_stereo_config(app.get());
     app->state->rsp->reset();
     app->interpreter->loadUCodeGBI(task->t.ucode & 0x3FFFFFF, task->t.ucode_data & 0x3FFFFFF, true);
     fade_group_depths.clear();

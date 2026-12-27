@@ -2,6 +2,7 @@
 #include "recomp_input.h"
 #include "zelda_sound.h"
 #include "zelda_render.h"
+#include "zelda_stereo.h"
 #include "zelda_support.h"
 #include "ultramodern/config.hpp"
 #include "librecomp/files.hpp"
@@ -23,6 +24,7 @@ constexpr std::u8string_view general_filename = u8"general.json";
 constexpr std::u8string_view graphics_filename = u8"graphics.json";
 constexpr std::u8string_view controls_filename = u8"controls.json";
 constexpr std::u8string_view sound_filename = u8"sound.json";
+constexpr std::u8string_view stereo_filename = u8"stereo.json";
 
 // Read by the recompiled candle and battle-ring drawers.
 extern "C" int recomp_smooth_transparency = 1;
@@ -592,6 +594,9 @@ void zelda64::load_config() {
         zelda64::reset_sound_settings();
         save_sound_config(sound_path);
     }
+
+    // Stereoscopic 3D: the defaults (off) when there is no file.
+    zelda64::stereo::load(recomp_dir / stereo_filename);
 }
 
 void zelda64::save_config() {
@@ -609,4 +614,5 @@ void zelda64::save_config() {
     save_graphics_config(recomp_dir / graphics_filename);
     save_controls_config(recomp_dir / controls_filename);
     save_sound_config(recomp_dir / sound_filename);
+    zelda64::stereo::save(recomp_dir / stereo_filename);
 }

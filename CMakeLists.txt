@@ -49,6 +49,10 @@ if (RECOMP_FLATPAK)
     add_compile_definitions(RECOMP_FLATPAK)
 endif()
 
+# rt64 and plume with this project's changes (runtime-patches/).
+include(${CMAKE_SOURCE_DIR}/runtime-patches/apply.cmake)
+eltale_apply_patches()
+
 add_subdirectory(${CMAKE_SOURCE_DIR}/lib/rt64 ${CMAKE_BINARY_DIR}/rt64)
 
 # set(BUILD_SHARED_LIBS_SAVED "${BUILD_SHARED_LIBS}")
@@ -163,6 +167,7 @@ set (SOURCES
     ${CMAKE_SOURCE_DIR}/src/game/scene_lighting.cpp
     ${CMAKE_SOURCE_DIR}/src/game/debug.cpp
     ${CMAKE_SOURCE_DIR}/src/game/quicksaving.cpp
+    ${CMAKE_SOURCE_DIR}/src/game/stereo.cpp
     ${CMAKE_SOURCE_DIR}/src/game/recomp_api.cpp
     ${CMAKE_SOURCE_DIR}/src/game/recomp_actor_api.cpp
     ${CMAKE_SOURCE_DIR}/src/game/recomp_data_api.cpp
