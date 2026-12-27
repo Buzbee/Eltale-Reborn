@@ -84,7 +84,7 @@ jobs:
       - name: Run N64Recomp & RSPRecomp
         run: |
           ./N64Recomp us.rev0.toml
-          ./RSPRecomp aspMain.us.rev0.toml
+          ./RSPRecomp aspMain.toml
 
       - name: Build Quest64Recomp
         run: |-
@@ -232,7 +232,7 @@ jobs:
       - name: Run N64Recomp & RSPRecomp
         run: |
           ./N64Recomp us.rev0.toml
-          ./RSPRecomp aspMain.us.rev0.toml
+          ./RSPRecomp aspMain.toml
 
       - name: Build Quest64Recomp
         run: |-
@@ -318,7 +318,7 @@ jobs:
       - name: Run N64Recomp & RSPRecomp
         run: |
           ./N64Recomp.exe us.rev0.toml
-          ./RSPRecomp.exe aspMain.us.rev0.toml
+          ./RSPRecomp.exe aspMain.toml
       - name: Build Quest64Recomp
         run: |-
           # enable ccache
@@ -414,7 +414,7 @@ jobs:
       - name: Run N64Recomp & RSPRecomp
         run: |
           ./N64Recomp us.rev0.toml
-          ./RSPRecomp aspMain.us.rev0.toml
+          ./RSPRecomp aspMain.toml
       - name: Build Quest64Recomp
         run: |-
           # enable ccache
