@@ -263,7 +263,7 @@ jobs:
           name: Quest64Recompiled-AppImage-ARM64-${{ matrix.type }}
           path: Quest64Recompiled-*.AppImage
   build-windows:
-    runs-on: windows-latest
+    runs-on: windows-2022
     strategy:
       fail-fast: false
       matrix:
