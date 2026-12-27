@@ -1905,7 +1905,7 @@ index a714402..486aae0 100644
 +        // Row-Interlaced output for stereo-capable displays. Uses linear sampling
 +        // since the eye textures are resolved color targets.
 +        {
-+            std::unique_ptr<RenderShader> stereoShader = device->createShader(CREATE_SHADER_INPUTS(StereoComposePS, "PSMain", shaderFormat));
++            std::unique_ptr<RenderShader> stereoShader = device->createShader(CREATE_SHADER_INPUTS(StereoComposePSBlobDXIL, StereoComposePSBlobSPIRV, StereoComposePSBlobMSL, "PSMain", shaderFormat));
 +
 +            StereoComposeDescriptorSet stereoDescriptorSet(samplerLibrary.linear.borderBorder.get());
 +            layoutBuilder.begin();
