@@ -11,7 +11,8 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 # The fmt bundled with N64Recomp fails to compile its format strings as
 # constant expressions under recent clang; plain runtime checking is enough.
-add_compile_definitions(FMT_USE_CONSTEVAL=0)
+# (fmt 10 reads FMT_CONSTEVAL, fmt 11 reads FMT_USE_CONSTEVAL.)
+add_compile_definitions(FMT_USE_CONSTEVAL=0 FMT_CONSTEVAL=)
 set(CMAKE_CXX_EXTENSIONS OFF)
 # set(CMAKE_CXX_VISIBILITY_PRESET hidden)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
