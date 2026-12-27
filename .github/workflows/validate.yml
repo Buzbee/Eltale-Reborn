@@ -83,8 +83,8 @@ jobs:
           cp cmake-build/RSPRecomp ..
       - name: Run N64Recomp & RSPRecomp
         run: |
-          ./N64Recomp us.rev1.toml
-          ./RSPRecomp aspMain.us.rev1.toml
+          ./N64Recomp us.rev0.toml
+          ./RSPRecomp aspMain.us.rev0.toml
 
       - name: Build Quest64Recomp
         run: |-
@@ -231,8 +231,8 @@ jobs:
           cp cmake-build/RSPRecomp ..
       - name: Run N64Recomp & RSPRecomp
         run: |
-          ./N64Recomp us.rev1.toml
-          ./RSPRecomp aspMain.us.rev1.toml
+          ./N64Recomp us.rev0.toml
+          ./RSPRecomp aspMain.us.rev0.toml
 
       - name: Build Quest64Recomp
         run: |-
@@ -317,8 +317,8 @@ jobs:
           cp cmake-build/RSPRecomp.exe ..
       - name: Run N64Recomp & RSPRecomp
         run: |
-          ./N64Recomp.exe us.rev1.toml
-          ./RSPRecomp.exe aspMain.us.rev1.toml
+          ./N64Recomp.exe us.rev0.toml
+          ./RSPRecomp.exe aspMain.us.rev0.toml
       - name: Build Quest64Recomp
         run: |-
           # enable ccache
@@ -413,8 +413,8 @@ jobs:
           cp cmake-build/RSPRecomp ..
       - name: Run N64Recomp & RSPRecomp
         run: |
-          ./N64Recomp us.rev1.toml
-          ./RSPRecomp aspMain.us.rev1.toml
+          ./N64Recomp us.rev0.toml
+          ./RSPRecomp aspMain.us.rev0.toml
       - name: Build Quest64Recomp
         run: |-
           # enable ccache
