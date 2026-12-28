@@ -1,4 +1,4 @@
-# Patches lib/rt64 and plume (rt64's own submodule) with this project's changes: runtime-patches/<project>-<n>-*.patch, in
+# Patches lib/rt64, plume (rt64's own submodule) and lib/N64ModernRuntime with this project's changes: runtime-patches/<project>-<n>-*.patch, in
 # order of name, numbers as numbers (README.md here). Doing it again changes nothing: the patches are taken out first and
 # put back.
 #

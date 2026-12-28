@@ -213,7 +213,7 @@
                                 data-checked="rt_debug_keys_mode"
                                 value="On"
                                 id="rt_debug_keys_mode_on"
-                                style="nav-up: #film_grain_mode_on;"
+                                style="nav-up: #film_grain_mode_on; nav-down: #save_states_mode_on"
                             />
                             <label class="config-option__tab-label" for="rt_debug_keys_mode_on">On</label>
 
@@ -225,9 +225,69 @@
                                 data-checked="rt_debug_keys_mode"
                                 value="Off"
                                 id="rt_debug_keys_mode_off"
-                                style="nav-up: #film_grain_mode_off;"
+                                style="nav-up: #film_grain_mode_off; nav-down: #save_states_mode_off"
                             />
                             <label class="config-option__tab-label" for="rt_debug_keys_mode_off">Off</label>
+                        </div>
+                    </div>
+
+                    <!-- Save States -->
+                    <div class="config-option" data-event-mouseover="set_cur_config_index(12)">
+                        <label class="config-option__title">Save States</label>
+                        <div class="config-option__list">
+                            <input
+                                type="radio"
+                                data-event-blur="set_cur_config_index(-1)"
+                                data-event-focus="set_cur_config_index(12)"
+                                name="save_states_mode"
+                                data-checked="save_states_mode"
+                                value="On"
+                                id="save_states_mode_on"
+                                style="nav-up: #rt_debug_keys_mode_on; nav-down: #save_state_notifications_mode_on"
+                            />
+                            <label class="config-option__tab-label" for="save_states_mode_on">On</label>
+
+                            <input
+                                type="radio"
+                                data-event-blur="set_cur_config_index(-1)"
+                                data-event-focus="set_cur_config_index(12)"
+                                name="save_states_mode"
+                                data-checked="save_states_mode"
+                                value="Off"
+                                id="save_states_mode_off"
+                                style="nav-up: #rt_debug_keys_mode_off; nav-down: #save_state_notifications_mode_off"
+                            />
+                            <label class="config-option__tab-label" for="save_states_mode_off">Off</label>
+                        </div>
+                    </div>
+
+                    <!-- Save State Notifications -->
+                    <div class="config-option" data-event-mouseover="set_cur_config_index(13)">
+                        <label class="config-option__title">Save State Notifications</label>
+                        <div class="config-option__list">
+                            <input
+                                type="radio"
+                                data-event-blur="set_cur_config_index(-1)"
+                                data-event-focus="set_cur_config_index(13)"
+                                name="save_state_notifications_mode"
+                                data-checked="save_state_notifications_mode"
+                                value="On"
+                                id="save_state_notifications_mode_on"
+                                style="nav-up: #save_states_mode_on"
+                            />
+                            <label class="config-option__tab-label" for="save_state_notifications_mode_on">On</label>
+
+                            <input
+                                type="radio"
+                                data-event-blur="set_cur_config_index(-1)"
+                                data-event-focus="set_cur_config_index(13)"
+                                name="save_state_notifications_mode"
+                                data-checked="save_state_notifications_mode"
+                                value="Off"
+                                id="save_state_notifications_mode_off"
+                                style="nav-up: #save_states_mode_off"
+                            />
+                            <label class="config-option__tab-label" for="save_state_notifications_mode_off">Off</label>
                         </div>
                     </div>
 
@@ -279,6 +339,15 @@
                     </p>
                     <p data-if="cur_config_index == 11">
                         Reverses the camera stick's up and down: pushing up tilts the view down, like a flight stick. <b>Off</b> is the default. Modern controls only.
+                    </p>
+                    <p data-if="cur_config_index == 12">
+                        Save states, as in an emulator, to try a risky part again. <b>F5</b> saves the game to the current slot, <b>F7</b> loads it back and <b>F6</b> picks the next slot (1 to 9). A state is a file in the savestates folder beside the settings. It holds the game's memory, its threads and its clock, not the game's own save file, and what the patches remember from the last frame is not in it, so the first frame after a load can be off.
+                        <br />
+                        <br />
+                        <b>On:</b> the keys work. <b>Off:</b> nothing, as in the game.
+                    </p>
+                    <p data-if="cur_config_index == 13">
+                        Shows a line in the top left corner when a save state is saved or loaded and when another slot is picked. With <b>Off</b> they are not shown; a line saying one could not be saved or loaded still is.
                     </p>
                 </div>
             </div>
