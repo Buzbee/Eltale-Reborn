@@ -14,3 +14,5 @@ it again changes nothing.
   over this project's older runtime: a state taken and loaded at a safe point (every game thread but the running one
   waiting), the threads', message queues' and timers' state, the VI and the RSP's, and the memory the patches keep. The keys,
   files and options are `src/game/save_states.cpp`'s.
+- `rt64-2-raytracing-constants-inline.patch`: the ray tracer's two array size constants (`MaxDenoisePasses`, `DiagDecalSlots`) are
+  `static constexpr`, so a Debug build that takes one by reference (`std::min`) links.
