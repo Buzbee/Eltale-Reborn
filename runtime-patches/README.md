@@ -10,3 +10,5 @@ it again changes nothing.
   it is there). The options are `src/game/stereo.cpp`'s.
 - `plume-1-image-to-buffer-readback.patch`: image to buffer copies on Vulkan, which the depth sampler reads the depth with
   (Direct3D 12 does it already).
+- `rt64-2-raytracing-constants-inline.patch`: the ray tracer's two array size constants (`MaxDenoisePasses`, `DiagDecalSlots`) are
+  `static constexpr`, so a Debug build that takes one by reference (`std::min`) links.
