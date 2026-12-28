@@ -19,8 +19,8 @@
 #include <string>
 
 #include "recomp_ui.h"
-#include "elements/ui_element.h"
-#include "elements/ui_label.h"
+#include "../ui/elements/ui_element.h"
+#include "../ui/elements/ui_label.h"
 #include "ultramodern/ultramodern.hpp"
 
 namespace {
