@@ -338,24 +338,14 @@ jobs:
           SDL2_VERSION: ${{ inputs.SDL2_VERSION }}
       - name: Prepare Archive
         run: |
-          Move-Item -Path "cmake-build/EltaleReborn-PC.exe" -Destination "EltaleReborn-PC.exe"
-          Move-Item -Path "cmake-build/dxcompiler.dll" -Destination "dxcompiler.dll"
-          Move-Item -Path "cmake-build/dxil.dll" -Destination "dxil.dll"
-          Move-Item -Path "cmake-build/SDL2.dll" -Destination "SDL2.dll"
+          # The CMake build stages the player files (exe, SDL2, dxc, the FSR DLLs and their
+          # licence, assets, mods, controller db) in dist/EltaleReborn-PC.
           Move-Item -Path "cmake-build/EltaleReborn-PC.pdb" -Destination "EltaleReborn-PC.pdb"
-          Remove-Item -Path "assets/scss" -Recurse -Force
       - name: Archive Quest64Recomp
         uses: actions/upload-artifact@v4
         with:
           name: Quest64Recompiled-${{ runner.os }}-${{ matrix.type }}
-          path: |
-            EltaleReborn-PC.exe
-            dxcompiler.dll
-            dxil.dll
-            SDL2.dll
-            assets/
-            mods/
-            recompcontrollerdb.txt
+          path: dist/EltaleReborn-PC/
       - name: Archive Debug Files
         uses: actions/upload-artifact@v4
         with:
