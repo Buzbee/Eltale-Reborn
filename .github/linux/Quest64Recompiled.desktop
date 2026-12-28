@@ -3,7 +3,7 @@ Name=Quest64Recompiled
 Type=Application
 Terminal=false
 Icon=Quest64Recompiled
-Exec=Quest64Recompiled
+Exec=EltaleReborn-PC
 GenericName=Quest64Recompiled
 Categories=Game;
 
