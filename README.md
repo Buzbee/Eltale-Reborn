@@ -24,6 +24,16 @@ Graphics, audio, controls, and mods are in the in-game menus, with a mouse, a ke
 
 Path traced lighting (optional, needs a GPU with hardware ray tracing) adds bounced light, ray traced shadows and reflections, and glowing light sources. The Light Samples, Denoiser and Light Accumulation settings trade performance for image quality, and AMD FSR 3 upscaling (FSR 1 as a fallback) boosts performance.
 
+## GLideN64 texture packs
+
+A GLideN64 / GlideHQ texture pack (a `.htc` cache or a `.hts` storage) put in the mods folder, or installed from the Mods menu
+(its Install button or by dropping the file on the window), is converted into a texture pack for this game: when the launcher
+first shows and when the Mods menu is refreshed, each pack not yet converted gets prompts (Convert it? Upscale the textures: no,
+2x or 4x, bicubic, 4x is large? Output: a texture pack folder, or an RT64 texture pack file, `.rtz`). RT64 finds each texture by
+its Rice hash as the game loads it, so the pack needs nothing dumped first. A declined pack is not asked about again (until the
+file changes), and a converted one is turned on as any new mod. `tools/texture_packs/` converts the same packs from the command
+line (`htc_to_rtz.py`). The changes to RT64 are in `runtime-patches/`.
+
 ## Stereoscopic 3D
 
 The graphics menu has Stereoscopic 3D options, off by default: the world drawn once per eye and packed for the display (side by side, side by side full, top and bottom, cross-eyed, interlaced rows or columns, checkerboard, red/cyan anaglyph, or a Leia SR display on Windows), with Separation, Convergence, HUD Depth, Auto Convergence and options to reduce ghosting. Stereo drawing roughly doubles the GPU cost and turns MSAA off while it is on. The settings are saved in `stereo.json` next to the other settings. The changes to RT64 are in `runtime-patches/`.

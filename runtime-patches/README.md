@@ -12,3 +12,6 @@ it again changes nothing.
   (Direct3D 12 does it already).
 - `rt64-2-raytracing-constants-inline.patch`: the ray tracer's two array size constants (`MaxDenoisePasses`, `DiagDecalSlots`) are
   `static constexpr`, so a Debug build that takes one by reference (`std::min`) links.
+- `rt64-3-rice-hash-live-matching.patch`: GLideN64 texture packs, from Rayman 2: Recompiled's (its `rt64-7`): RT64 works out each
+  texture's Rice hash (CRC, N64 format and size, palette CRC) as the game loads it from TMEM and uses the Rice-named PNG of a
+  texture pack for it, so a converted pack needs no dumped database. The conversion is `src/game/gliden64_packs.cpp`'s.
