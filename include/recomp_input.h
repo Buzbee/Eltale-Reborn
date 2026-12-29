@@ -57,11 +57,18 @@ namespace recomp {
         DEFINE_INPUT(ACCEPT_MENU, 0, "Accept (PC menu)") \
         DEFINE_INPUT(APPLY_MENU, 0, "Apply (PC menu)")
 
+    // Save states (src/game/save_states.cpp). Two bindings of a controller make a two-button combo.
+    #define DEFINE_SAVE_STATE_INPUTS() \
+        DEFINE_INPUT(SAVE_STATE, 0, "Save state") \
+        DEFINE_INPUT(LOAD_STATE, 0, "Load state") \
+        DEFINE_INPUT(NEXT_STATE_SLOT, 0, "Next save state slot")
+
     #define DEFINE_ALL_INPUTS() \
         DEFINE_N64_BUTTON_INPUTS() \
         DEFINE_N64_AXIS_INPUTS() \
         DEFINE_ACTION_INPUTS() \
-        DEFINE_RECOMP_UI_INPUTS()
+        DEFINE_RECOMP_UI_INPUTS() \
+        DEFINE_SAVE_STATE_INPUTS()
 
     // Ids for recomp_get_action_input, used by patches and mods. Append only.
     enum class GameAction : uint32_t {
@@ -155,6 +162,10 @@ namespace recomp {
         std::vector<InputField> camera_right;
         std::vector<InputField> camera_up;
         std::vector<InputField> camera_down;
+
+        std::vector<InputField> save_state;
+        std::vector<InputField> load_state;
+        std::vector<InputField> next_state_slot;
     };
 
     inline const std::vector<InputField>& get_default_mapping_for_input(const DefaultN64Mappings& defaults, const GameInput input) {
@@ -190,6 +201,9 @@ namespace recomp {
             case GameInput::CAMERA_RIGHT: return defaults.camera_right;
             case GameInput::CAMERA_UP: return defaults.camera_up;
             case GameInput::CAMERA_DOWN: return defaults.camera_down;
+            case GameInput::SAVE_STATE: return defaults.save_state;
+            case GameInput::LOAD_STATE: return defaults.load_state;
+            case GameInput::NEXT_STATE_SLOT: return defaults.next_state_slot;
             default: return empty_input_field;
         }
     }

@@ -37,7 +37,9 @@ line (`htc_to_rtz.py`). The changes to RT64 are in `runtime-patches/`.
 ## Save states
 
 The General tab has Save States, off by default (Original: nothing, as in the game). On, **F5** saves the game to the
-current slot, **F7** loads it back and **F6** picks the next slot (1 to 9), as an emulator's save states do. A state is a
+current slot, **F7** loads it back and **F6** picks the next slot (1 to 9), as an emulator's save states do. On a controller,
+both triggers save, both bumpers load and the left stick's click with the D-pad right picks the next slot; the Controls tab
+rebinds them all. A state is a
 file in the `savestates` folder next to the settings; it holds the game's memory, its threads and its clock, never the game's
 own save file. Save State Notifications shows a line in the top left corner when a state is saved or loaded; one saying it
 couldn't be is always shown. `savestates_log.txt` next to the settings has each save and load. The changes to the runtime are in

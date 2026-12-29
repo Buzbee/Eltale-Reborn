@@ -19,7 +19,7 @@
                                 type="range"
                                 min="0"
                                 max="100"
-                                style="flex: 1; margin: 0dp;"
+                                style="flex: 1; margin: 0dp; nav-down: #joystick_deadzone_input; nav-up: #tab_general"
                                 data-value="rumble_strength"
                             />
                         </div>
@@ -38,7 +38,7 @@
                                 type="range"
                                 min="0"
                                 max="100"
-                                style="flex: 1; margin: 0dp; nav-down: #camera_turn_speed_input"
+                                style="flex: 1; margin: 0dp; nav-down: #camera_turn_speed_input; nav-up: #rumble_strength_input"
                                 data-value="joystick_deadzone"
                             />
                         </div>
@@ -58,7 +58,7 @@
                                 min="10"
                                 max="200"
                                 step="5"
-                                style="flex: 1; margin: 0dp;"
+                                style="flex: 1; margin: 0dp; nav-up: #joystick_deadzone_input; nav-down: #camera_tilt_speed_input"
                                 data-value="camera_turn_speed"
                             />
                         </div>
@@ -77,7 +77,7 @@
                                 min="10"
                                 max="200"
                                 step="5"
-                                style="flex: 1; margin: 0dp; nav-down: #camera_invert_turn_mode_on"
+                                style="flex: 1; margin: 0dp; nav-down: #camera_invert_turn_mode_on; nav-up: #camera_turn_speed_input"
                                 data-value="camera_tilt_speed"
                             />
                         </div>

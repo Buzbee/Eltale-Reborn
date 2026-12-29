@@ -539,6 +539,17 @@ const recomp::DefaultN64Mappings recomp::default_n64_keyboard_mappings = {
     .camera_down = {
         {.input_type = (uint32_t)InputType::Keyboard, .input_id = SDL_SCANCODE_K}
     },
+
+    // Save states: F5 saves, F7 loads, F6 picks the next slot.
+    .save_state = {
+        {.input_type = (uint32_t)InputType::Keyboard, .input_id = SDL_SCANCODE_F5}
+    },
+    .load_state = {
+        {.input_type = (uint32_t)InputType::Keyboard, .input_id = SDL_SCANCODE_F7}
+    },
+    .next_state_slot = {
+        {.input_type = (uint32_t)InputType::Keyboard, .input_id = SDL_SCANCODE_F6}
+    },
 };
 
 // Modern controls, in SDL's standard layout (A south, B east, Y north, X west).
@@ -622,6 +633,20 @@ const recomp::DefaultN64Mappings recomp::default_n64_controller_mappings = {
     .camera_down = {
         {.input_type = (uint32_t)InputType::ControllerAnalog, .input_id = SDL_CONTROLLER_AXIS_RIGHTY + 1},
     },
+
+    // Save states, two buttons each (a combo): both triggers save, both bumpers load, the left stick's click with the D-pad right picks the next slot.
+    .save_state = {
+        {.input_type = (uint32_t)InputType::ControllerAnalog, .input_id = SDL_CONTROLLER_AXIS_TRIGGERLEFT + 1},
+        {.input_type = (uint32_t)InputType::ControllerAnalog, .input_id = SDL_CONTROLLER_AXIS_TRIGGERRIGHT + 1}
+    },
+    .load_state = {
+        {.input_type = (uint32_t)InputType::ControllerDigital, .input_id = SDL_CONTROLLER_BUTTON_LEFTSHOULDER},
+        {.input_type = (uint32_t)InputType::ControllerDigital, .input_id = SDL_CONTROLLER_BUTTON_RIGHTSHOULDER}
+    },
+    .next_state_slot = {
+        {.input_type = (uint32_t)InputType::ControllerDigital, .input_id = SDL_CONTROLLER_BUTTON_LEFTSTICK},
+        {.input_type = (uint32_t)InputType::ControllerDigital, .input_id = SDL_CONTROLLER_BUTTON_DPAD_RIGHT}
+    },
 };
 
 // Classic controls. Dreamcast pad, in SDL's standard layout (A south, B east, Y north, X west).
@@ -689,7 +714,21 @@ const recomp::DefaultN64Mappings recomp::classic_n64_controller_mappings = {
     },
     .sprint = {
         {.input_type = (uint32_t)InputType::ControllerDigital, .input_id = SDL_CONTROLLER_BUTTON_X},
-    }
+    },
+
+    // Save states, two buttons each (a combo): both triggers save, both bumpers load, the left stick's click with the D-pad right picks the next slot.
+    .save_state = {
+        {.input_type = (uint32_t)InputType::ControllerAnalog, .input_id = SDL_CONTROLLER_AXIS_TRIGGERLEFT + 1},
+        {.input_type = (uint32_t)InputType::ControllerAnalog, .input_id = SDL_CONTROLLER_AXIS_TRIGGERRIGHT + 1}
+    },
+    .load_state = {
+        {.input_type = (uint32_t)InputType::ControllerDigital, .input_id = SDL_CONTROLLER_BUTTON_LEFTSHOULDER},
+        {.input_type = (uint32_t)InputType::ControllerDigital, .input_id = SDL_CONTROLLER_BUTTON_RIGHTSHOULDER}
+    },
+    .next_state_slot = {
+        {.input_type = (uint32_t)InputType::ControllerDigital, .input_id = SDL_CONTROLLER_BUTTON_LEFTSTICK},
+        {.input_type = (uint32_t)InputType::ControllerDigital, .input_id = SDL_CONTROLLER_BUTTON_DPAD_RIGHT}
+    },
 };
 
 const recomp::DefaultN64Mappings recomp::classic_n64_keyboard_mappings = {
@@ -757,7 +796,18 @@ const recomp::DefaultN64Mappings recomp::classic_n64_keyboard_mappings = {
         {.input_type = (uint32_t)InputType::Keyboard, .input_id = SDL_SCANCODE_F}
     },
     // Sprint stays off the keyboard. WASD and the arrow keys are already walk and spirits.
-    .sprint = {}
+    .sprint = {},
+
+    // Save states: F5 saves, F7 loads, F6 picks the next slot.
+    .save_state = {
+        {.input_type = (uint32_t)InputType::Keyboard, .input_id = SDL_SCANCODE_F5}
+    },
+    .load_state = {
+        {.input_type = (uint32_t)InputType::Keyboard, .input_id = SDL_SCANCODE_F7}
+    },
+    .next_state_slot = {
+        {.input_type = (uint32_t)InputType::Keyboard, .input_id = SDL_SCANCODE_F6}
+    },
 };
 
 void recomp::poll_inputs() {

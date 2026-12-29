@@ -42,7 +42,8 @@ const recomp::DefaultN64Mappings& recomp::get_default_mappings(recomp::InputDevi
 
 bool recomp::is_input_shared_by_styles(recomp::GameInput input) {
     return input == recomp::GameInput::TOGGLE_MENU || input == recomp::GameInput::ACCEPT_MENU ||
-           input == recomp::GameInput::APPLY_MENU;
+           input == recomp::GameInput::APPLY_MENU || input == recomp::GameInput::SAVE_STATE ||
+           input == recomp::GameInput::LOAD_STATE || input == recomp::GameInput::NEXT_STATE_SLOT;
 }
 
 bool recomp::is_input_used_by_style(recomp::GameInput input, recomp::ControlsStyle style) {
