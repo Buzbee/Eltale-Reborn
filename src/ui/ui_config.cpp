@@ -774,6 +774,39 @@ Rml::Element* recompui::get_child_by_tag(Rml::Element* parent, const std::string
     return nullptr;
 }
 
+// Where Down from the tab bar goes: the first control of the tab that is showing. It is set on every tab, since the focused
+// tab need not be the showing one. The controller's automatic navigation does not find the General and Sound sliders from
+// the tabs, and picks Apply before the Graphics rows. (The Mods tab's is set from its list, ui_mod_menu.cpp.)
+static void set_config_tabset_first_row_nav(int tab_index) {
+    const char* target = nullptr;
+    if (tab_index == recompui::config_tab_to_index(recompui::ConfigTab::General)) {
+        target = "#rumble_strength_input";
+    }
+    else if (tab_index == recompui::config_tab_to_index(recompui::ConfigTab::Controls)) {
+        target = "#cont_kb_toggle";
+    }
+    else if (tab_index == recompui::config_tab_to_index(recompui::ConfigTab::Graphics)) {
+        target = "#res_original";
+    }
+    else if (tab_index == recompui::config_tab_to_index(recompui::ConfigTab::Sound)) {
+        target = "#main_volume_input";
+    }
+
+    Rml::ElementTabSet* tabset = recompui::get_config_tabset();
+    Rml::Element* tabs = recompui::get_child_by_tag(tabset, "tabs");
+    if (tabs == nullptr) {
+        return;
+    }
+    for (int i = 0; i < tabs->GetNumChildren(); i++) {
+        if (target != nullptr) {
+            tabs->GetChild(i)->SetProperty(Rml::PropertyId::NavDown, Rml::Property{ Rml::String(target), Rml::Unit::STRING });
+        }
+        else {
+            tabs->GetChild(i)->SetProperty(Rml::PropertyId::NavDown, Rml::Style::Nav::Auto);
+        }
+    }
+}
+
 class ConfigTabsetListener : public Rml::EventListener {
     void ProcessEvent(Rml::Event& event) override {
         if (event.GetId() == Rml::EventId::Tabchange) {
@@ -783,14 +816,7 @@ class ConfigTabsetListener : public Rml::EventListener {
                 recompui::set_config_tabset_mod_nav();
             }
             else {
-                Rml::ElementTabSet* tabset = recompui::get_config_tabset();
-                Rml::Element* tabs = recompui::get_child_by_tag(tabset, "tabs");
-                if (tabs != nullptr) {
-                    size_t num_children = tabs->GetNumChildren();
-                    for (size_t i = 0; i < num_children; i++) {
-                        tabs->GetChild(i)->SetProperty(Rml::PropertyId::NavDown, Rml::Style::Nav::Auto);
-                    }
-                }
+                set_config_tabset_first_row_nav(tab_index);
             }
         }
     }
@@ -810,6 +836,7 @@ public:
 		config_context = recompui::create_context(zelda64::get_asset_path("config_menu.rml"));
         recompui::update_mod_list(false);
         recompui::get_config_tabset()->AddEventListener(Rml::EventId::Tabchange, &config_tabset_listener);
+        set_config_tabset_first_row_nav(recompui::config_tab_to_index(recompui::ConfigTab::General));
     }
     void register_events(recompui::UiEventListenerInstancer& listener) override {
         recompui::register_event(listener, "apply_options",
