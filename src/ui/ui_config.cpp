@@ -925,6 +925,12 @@ public:
                 if (option_index == -1 && event.GetType() == "mouseout" && event.GetCurrentElement() != event.GetTargetElement()) {
                     return;
                 }
+                if (event.GetId() == Rml::EventId::Focus) {
+                    event.GetTargetElement()->ScrollIntoView(Rml::ScrollIntoViewOptions{
+                        Rml::ScrollAlignment::Nearest,
+                        Rml::ScrollAlignment::Nearest
+                    });
+                }
                 focused_config_option_index = option_index;
                 model_handle.DirtyVariable("cur_config_index");
             });
