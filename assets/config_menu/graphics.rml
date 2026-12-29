@@ -672,7 +672,7 @@
 
                     <div class="config-option" data-event-mouseover="set_cur_config_index(30)">
                         <label class="config-option__title">Stereoscopic 3D</label>
-                        <div class="config-option__list">
+                        <div class="config-option__list config-option__list--wrap">
                             <input type="radio"
                                 data-event-blur="set_cur_config_index(-1)"
                                 data-event-focus="set_cur_config_index(30)"

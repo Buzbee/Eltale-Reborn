@@ -761,6 +761,7 @@ scrollbarhorizontal sliderbar {
 }
 .config__hz-wrapper > .config__wrapper {
   overflow-y: auto;
+  min-height: 0;
 }
 
 .config__header, .config__footer {
@@ -863,6 +864,9 @@ scrollbarhorizontal sliderbar {
   width: 100%;
   height: auto;
   padding: 0;
+}
+.config-option__list--wrap {
+  flex-wrap: wrap;
 }
 .config-option__radio-tabs input:first-of-type,
 .config-option__list input:first-of-type {
