@@ -6,6 +6,7 @@
 #endif
 #include <chrono>
 
+#include <algorithm>
 #include "rt64_render_hooks.h"
 
 #include "concurrentqueue.h"
@@ -548,6 +549,62 @@ void recompui::activate_mouse() {
     ui_state->update_focus(true, false);
 }
 
+// In the stereo modes that give each eye half of the screen (side by side, cross-eye, top and
+// bottom), RT64's present queue shows the UI once in each half: squeezed into it, or, in full
+// side by side, laid out at half the window's width. Map the mouse from the half it is in back
+// to the UI's own full-window space, so the pointer acts on what is shown under it. The layout
+// is the one RT64 last presented the UI with, so the mapping follows what is on screen.
+static void remap_halved_stereo_mouse(SDL_Event& event) {
+    const RT64::RenderHookUILayout layout = RT64::GetRenderHookUILayout();
+    if (layout == RT64::RenderHookUILayout::Whole) {
+        return;
+    }
+
+    int32_t* x = nullptr;
+    int32_t* y = nullptr;
+    Uint32 window_id = 0;
+    switch (event.type) {
+    case SDL_EventType::SDL_MOUSEMOTION:
+        x = &event.motion.x;
+        y = &event.motion.y;
+        window_id = event.motion.windowID;
+        break;
+    case SDL_EventType::SDL_MOUSEBUTTONDOWN:
+    case SDL_EventType::SDL_MOUSEBUTTONUP:
+        x = &event.button.x;
+        y = &event.button.y;
+        window_id = event.button.windowID;
+        break;
+    default:
+        return;
+    }
+
+    SDL_Window* event_window = SDL_GetWindowFromID(window_id);
+    if (event_window == nullptr) {
+        event_window = window;
+    }
+    if (event_window == nullptr) {
+        return;
+    }
+
+    int width = 0;
+    int height = 0;
+    SDL_GetWindowSize(event_window, &width, &height);
+    if ((layout == RT64::RenderHookUILayout::SideBySide) && (width > 1)) {
+        const int half = width / 2;
+        *x = (std::min(*x, 2 * half - 1) % half) * 2;
+    }
+    else if ((layout == RT64::RenderHookUILayout::SideBySideFull) && (width > 1)) {
+        const int half = width / 2;
+        *x = std::min(*x, 2 * half - 1) % half;
+    }
+    else if ((layout == RT64::RenderHookUILayout::TopAndBottom) && (height > 1)) {
+        const int half = height / 2;
+        *y = (std::min(*y, 2 * half - 1) % half) * 2;
+    }
+}
+
+
 void draw_hook(plume::RenderCommandList* command_list, plume::RenderFramebuffer* swap_chain_framebuffer) {
 
     apply_background_input_mode();
@@ -583,6 +640,8 @@ void draw_hook(plume::RenderCommandList* command_list, plume::RenderFramebuffer*
     static int latest_controller_key_pressed = SDLK_UNKNOWN;
 
     while (recompui::try_deque_event(cur_event)) {
+        // Before anything reads the event: mouse events reach RmlUi through more than one branch below.
+        remap_halved_stereo_mouse(cur_event);
         bool context_capturing_input = recompui::is_context_capturing_input();
         bool context_capturing_mouse = recompui::is_context_capturing_mouse();
 

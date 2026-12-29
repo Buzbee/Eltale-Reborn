@@ -619,6 +619,8 @@ void zelda64::renderer::RT64Context::send_dl(const OSTask* task) {
 }
 
 void zelda64::renderer::RT64Context::update_screen() {
+    // Also here: the launcher presents before the game has drawn anything, and it is in 3D too.
+    apply_pending_stereo_config(app.get());
     app->updateScreen();
 }
 
