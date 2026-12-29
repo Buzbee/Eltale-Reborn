@@ -170,6 +170,8 @@ set (SOURCES
     ${CMAKE_SOURCE_DIR}/src/game/quicksaving.cpp
     ${CMAKE_SOURCE_DIR}/src/game/stereo.cpp
     ${CMAKE_SOURCE_DIR}/src/game/gliden64_packs.cpp
+    ${CMAKE_SOURCE_DIR}/src/game/save_states.cpp
+    ${CMAKE_SOURCE_DIR}/src/game/notices.cpp
     ${CMAKE_SOURCE_DIR}/src/game/recomp_api.cpp
     ${CMAKE_SOURCE_DIR}/src/game/recomp_actor_api.cpp
     ${CMAKE_SOURCE_DIR}/src/game/recomp_data_api.cpp

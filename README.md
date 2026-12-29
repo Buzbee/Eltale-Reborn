@@ -34,6 +34,15 @@ its Rice hash as the game loads it, so the pack needs nothing dumped first. A de
 file changes), and a converted one is turned on as any new mod. `tools/texture_packs/` converts the same packs from the command
 line (`htc_to_rtz.py`). The changes to RT64 are in `runtime-patches/`.
 
+## Save states
+
+The General tab has Save States, off by default (Original: nothing, as in the game). On, **F5** saves the game to the
+current slot, **F7** loads it back and **F6** picks the next slot (1 to 9), as an emulator's save states do. A state is a
+file in the `savestates` folder next to the settings; it holds the game's memory, its threads and its clock, never the game's
+own save file. Save State Notifications shows a line in the top left corner when a state is saved or loaded; one saying it
+couldn't be is always shown. `savestates_log.txt` next to the settings has each save and load. The changes to the runtime are in
+`runtime-patches/`.
+
 ## Stereoscopic 3D
 
 The graphics menu has Stereoscopic 3D options, off by default: the world drawn once per eye and packed for the display (side by side, side by side full, top and bottom, cross-eyed, interlaced rows or columns, checkerboard, red/cyan anaglyph, or a Leia SR display on Windows), with Separation, Convergence, HUD Depth, Auto Convergence and options to reduce ghosting. Stereo drawing roughly doubles the GPU cost and turns MSAA off while it is on. The settings are saved in `stereo.json` next to the other settings. The changes to RT64 are in `runtime-patches/`.

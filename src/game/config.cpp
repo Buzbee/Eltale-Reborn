@@ -288,6 +288,8 @@ bool save_general_config(const std::filesystem::path& path) {
     config_json["joystick_deadzone"] = recomp::get_joystick_deadzone();
     config_json["film_grain_mode"] = zelda64::get_film_grain_mode();
     config_json["rt_debug_keys_mode"] = zelda64::get_rt_debug_keys_mode();
+    config_json["save_states_mode"] = zelda64::get_save_states_mode();
+    config_json["save_state_notifications_mode"] = zelda64::get_save_state_notifications_mode();
     config_json["radio_comm_box_mode"] = zelda64::get_radio_comm_box_mode();
     config_json["invert_y_axis_mode"] = zelda64::get_invert_y_axis_mode();
     config_json["analog_camera_invert_mode"] = zelda64::get_analog_camera_invert_mode();
@@ -309,6 +311,8 @@ void set_general_settings_from_json(const nlohmann::json& config_json) {
     recomp::set_joystick_deadzone(from_or_default(config_json, "joystick_deadzone", 0));
     zelda64::set_film_grain_mode(from_or_default(config_json, "film_grain_mode", zelda64::FilmGrainMode::On));
     zelda64::set_rt_debug_keys_mode(from_or_default(config_json, "rt_debug_keys_mode", zelda64::RtDebugKeysMode::Off));
+    zelda64::set_save_states_mode(from_or_default(config_json, "save_states_mode", zelda64::SaveStatesMode::Off));
+    zelda64::set_save_state_notifications_mode(from_or_default(config_json, "save_state_notifications_mode", zelda64::SaveStateNotificationsMode::On));
     zelda64::set_radio_comm_box_mode(from_or_default(config_json, "radio_comm_box_mode", zelda64::RadioBoxMode::Original));
     zelda64::set_invert_y_axis_mode(from_or_default(config_json, "invert_y_axis_mode", zelda64::AimInvertMode::On));
     zelda64::set_analog_camera_invert_mode(from_or_default(config_json, "analog_camera_invert_mode", zelda64::AimInvertMode::On));

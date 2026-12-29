@@ -253,6 +253,8 @@ struct ControlOptionsContext {
     recomp::BackgroundInputMode background_input_mode;
     zelda64::FilmGrainMode film_grain_mode;
     zelda64::RtDebugKeysMode rt_debug_keys_mode;
+    zelda64::SaveStatesMode save_states_mode;
+    zelda64::SaveStateNotificationsMode save_state_notifications_mode;
     zelda64::RadioBoxMode radio_comm_box_mode;
     zelda64::AimInvertMode invert_y_axis_mode;
     zelda64::AimInvertMode analog_camera_invert_mode;
@@ -344,6 +346,28 @@ void zelda64::set_film_grain_mode(zelda64::FilmGrainMode mode) {
     control_options_context.film_grain_mode = mode;
     if (general_model_handle) {
         general_model_handle.DirtyVariable("film_grain_mode");
+    }
+}
+
+zelda64::SaveStatesMode zelda64::get_save_states_mode() {
+    return control_options_context.save_states_mode;
+}
+
+void zelda64::set_save_states_mode(zelda64::SaveStatesMode mode) {
+    control_options_context.save_states_mode = mode;
+    if (general_model_handle) {
+        general_model_handle.DirtyVariable("save_states_mode");
+    }
+}
+
+zelda64::SaveStateNotificationsMode zelda64::get_save_state_notifications_mode() {
+    return control_options_context.save_state_notifications_mode;
+}
+
+void zelda64::set_save_state_notifications_mode(zelda64::SaveStateNotificationsMode mode) {
+    control_options_context.save_state_notifications_mode = mode;
+    if (general_model_handle) {
+        general_model_handle.DirtyVariable("save_state_notifications_mode");
     }
 }
 
@@ -1378,6 +1402,8 @@ public:
         bind_option(constructor, "background_input_mode", &control_options_context.background_input_mode);
         bind_option(constructor, "film_grain_mode", &control_options_context.film_grain_mode);
         bind_option(constructor, "rt_debug_keys_mode", &control_options_context.rt_debug_keys_mode);
+        bind_option(constructor, "save_states_mode", &control_options_context.save_states_mode);
+        bind_option(constructor, "save_state_notifications_mode", &control_options_context.save_state_notifications_mode);
         bind_option(constructor, "radio_comm_box_mode", &control_options_context.radio_comm_box_mode);
         bind_option(constructor, "invert_y_axis_mode", &control_options_context.invert_y_axis_mode);
         bind_option(constructor, "analog_camera_invert_mode", &control_options_context.analog_camera_invert_mode);
