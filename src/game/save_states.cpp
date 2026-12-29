@@ -1,5 +1,5 @@
-// Save states: Save State, Load State and Next Save State Slot, on F5, F7 and F6 (the keyboard; there is no
-// controller binding). The General tab's Save States turns it on (Off: nothing, as in the game). A state is a file in
+// Save states: Save State, Load State and Next Save State Slot, on F5, F7 and F6, and on a controller's two-button combos
+// (both triggers, both bumpers, the left stick's click with the D-pad right), all rebound in the Controls tab. The General tab's Save States turns it on (Off: nothing, as in the game). A state is a file in
 // the savestates folder beside the settings. As in the other N64 recompilations' save states (Rayman 2, Conker's Bad Fur Day,
 // Super Mario 64).
 //
@@ -44,13 +44,12 @@
 #include <variant>
 #include <vector>
 
-#include "SDL.h"
-
 #include "librecomp/game.hpp"
 #include "librecomp/save_states.hpp"
 #include "ultramodern/ultramodern.hpp"
 #include "ultramodern/save_states.hpp"
 
+#include "recomp_input.h"
 #include "zelda_notices.h"
 
 #include "zelda_config.h"
@@ -350,19 +349,39 @@ void zelda64::save_states::next_slot() {
     notify_done("Save state slot " + std::to_string(current_slot.load()), true);
 }
 
-// The keys: F5 saves, F7 loads and F6 picks the next slot, each acting as it goes down. Judged every frame (from the main
-// thread), so a key held while a menu is open doesn't act when it closes.
+// Whether a save state input is held: any of its keyboard keys, or its controller bindings together (two bindings set are a
+// two-button combo, both held; one set, that one). Rebound in the Controls tab like any other input.
+static bool state_input_down(recomp::GameInput input) {
+    for (size_t i = 0; i < recomp::bindings_per_input; i++) {
+        if (recomp::get_input_digital(recomp::get_input_binding(input, i, recomp::InputDevice::Keyboard))) {
+            return true;
+        }
+    }
+    size_t set = 0;
+    size_t held = 0;
+    for (size_t i = 0; i < recomp::bindings_per_input; i++) {
+        const recomp::InputField field = recomp::get_input_binding(input, i, recomp::InputDevice::Controller);
+        if (field.input_type != 0) {
+            set++;
+            held += recomp::get_input_digital(field) ? 1 : 0;
+        }
+    }
+    return set > 0 && held == set;
+}
+
+// F5 saves, F7 loads and F6 picks the next slot (a controller's defaults: both triggers, both bumpers, the left stick's click
+// with the D-pad right), each acting as it goes down. Judged every frame (from the main thread), so a press held while a menu
+// is open doesn't act when it closes.
 void zelda64::save_states::poll() {
     if (zelda64::get_save_states_mode() != zelda64::SaveStatesMode::On) {
         return;
     }
-    int count = 0;
-    const Uint8* keys = SDL_GetKeyboardState(&count);
     static bool was_down[3] = {};
-    static const SDL_Scancode codes[3] = { SDL_SCANCODE_F5, SDL_SCANCODE_F7, SDL_SCANCODE_F6 };
+    static const recomp::GameInput inputs[3] = {
+        recomp::GameInput::SAVE_STATE, recomp::GameInput::LOAD_STATE, recomp::GameInput::NEXT_STATE_SLOT };
     const bool active = ultramodern::is_game_started() && !recompui::is_context_capturing_input();
     for (int i = 0; i < 3; i++) {
-        const bool down = keys != nullptr && codes[i] < count && keys[codes[i]] != 0;
+        const bool down = state_input_down(inputs[i]);
         const bool fire = down && !was_down[i] && active;
         was_down[i] = down;
         if (!fire) {
