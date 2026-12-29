@@ -353,6 +353,8 @@ jobs:
           path: |
             EltaleReborn-PC.pdb
   build-macos:
+    # Off: GitHub's Mac runners never pick this up. Remove the line to build for macOS again.
+    if: ${{ false }}
     runs-on: macos-14
     strategy:
       fail-fast: false
