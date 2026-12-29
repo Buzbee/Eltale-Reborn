@@ -30,6 +30,7 @@
 #include "recomp_ui.h"
 #include "recomp_input.h"
 #include "zelda_config.h"
+#include "zelda_gliden64_packs.h"
 #include "zelda_sound.h"
 #include "zelda_render.h"
 #include "zelda_support.h"
@@ -174,6 +175,7 @@ ultramodern::renderer::WindowHandle create_window(ultramodern::gfx_callbacks_t::
 
 void update_gfx(void*) {
     recomp::handle_events();
+    zelda64::texture_packs::update_unpacking();
 }
 
 static SDL_AudioCVT audio_convert;

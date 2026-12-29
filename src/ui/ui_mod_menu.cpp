@@ -4,6 +4,7 @@
 #include "zelda_config.h"
 #include "zelda_support.h"
 #include "zelda_render.h"
+#include "zelda_gliden64_packs.h"
 
 #include "librecomp/mods.hpp"
 
@@ -254,6 +255,8 @@ void ModMenu::refresh_mods(bool scan_mods) {
 
     if (scan_mods) {
         zelda64::install_bundled_mods();
+        // A GLideN64 texture pack (.htc, .hts) in the mods folder is asked about (src/game/gliden64_packs.cpp), once the menu has the controls.
+        zelda64::texture_packs::unpack_gliden64_packs();
         recomp::mods::scan_mods();
     }
     mod_details = recomp::mods::get_all_mod_details(game_mod_id);
