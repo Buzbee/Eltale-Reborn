@@ -671,7 +671,7 @@
 
 
                     <div class="config-option" data-event-mouseover="set_cur_config_index(30)">
-                        <label class="config-option__title" data-class-config-option__title--focused-below="cur_config_index > 30 && cur_config_index <= 38">Stereoscopic 3D</label>
+                        <label class="config-option__title" id="stereo_mode_title">Stereoscopic 3D</label>
                         <div class="config-option__list config-option__list--wrap">
                             <input type="radio"
                                 data-event-blur="set_cur_config_index(-1)"
@@ -682,7 +682,7 @@
                                 id="stereo_mode_input"
                                 style="nav-left: none; nav-right: #stereo_mode_SideBySide; nav-up: #culling_off; nav-down: #apply_button;"
                                 data-style-nav-up="advanced_lighting_option == 'On' ? '#sharpness_input' : '#culling_off'"
-                                data-style-nav-down="stereo_on ? '#stereo_separation_input' : '#apply_button'"
+                                data-style-nav-down="stereo_on ? '#stereo_separation_input' : '#res_original'"
                             />
                             <label class="config-option__tab-label" for="stereo_mode_input">Off</label>
                             <input type="radio"
@@ -694,7 +694,7 @@
                                 id="stereo_mode_SideBySide"
                                 style="nav-left: #stereo_mode_input; nav-right: #stereo_mode_SideBySideFull; nav-up: #culling_off; nav-down: #apply_button;"
                                 data-style-nav-up="advanced_lighting_option == 'On' ? '#sharpness_input' : '#culling_off'"
-                                data-style-nav-down="stereo_on ? '#stereo_separation_input' : '#apply_button'"
+                                data-style-nav-down="stereo_on ? '#stereo_separation_input' : '#res_original'"
                             />
                             <label class="config-option__tab-label" for="stereo_mode_SideBySide">SbS</label>
                             <input type="radio"
@@ -706,7 +706,7 @@
                                 id="stereo_mode_SideBySideFull"
                                 style="nav-left: #stereo_mode_SideBySide; nav-right: #stereo_mode_TopAndBottom; nav-up: #culling_off; nav-down: #apply_button;"
                                 data-style-nav-up="advanced_lighting_option == 'On' ? '#sharpness_input' : '#culling_off'"
-                                data-style-nav-down="stereo_on ? '#stereo_separation_input' : '#apply_button'"
+                                data-style-nav-down="stereo_on ? '#stereo_separation_input' : '#res_original'"
                             />
                             <label class="config-option__tab-label" for="stereo_mode_SideBySideFull">SbS (Full)</label>
                             <input type="radio"
@@ -718,7 +718,7 @@
                                 id="stereo_mode_TopAndBottom"
                                 style="nav-left: #stereo_mode_SideBySideFull; nav-right: #stereo_mode_RowInterlaced; nav-up: #culling_off; nav-down: #apply_button;"
                                 data-style-nav-up="advanced_lighting_option == 'On' ? '#sharpness_input' : '#culling_off'"
-                                data-style-nav-down="stereo_on ? '#stereo_separation_input' : '#apply_button'"
+                                data-style-nav-down="stereo_on ? '#stereo_separation_input' : '#res_original'"
                             />
                             <label class="config-option__tab-label" for="stereo_mode_TopAndBottom">TaB</label>
                             <input type="radio"
@@ -730,7 +730,7 @@
                                 id="stereo_mode_RowInterlaced"
                                 style="nav-left: #stereo_mode_TopAndBottom; nav-right: #stereo_mode_RowInterlacedReversed; nav-up: #culling_off; nav-down: #apply_button;"
                                 data-style-nav-up="advanced_lighting_option == 'On' ? '#sharpness_input' : '#culling_off'"
-                                data-style-nav-down="stereo_on ? '#stereo_separation_input' : '#apply_button'"
+                                data-style-nav-down="stereo_on ? '#stereo_separation_input' : '#res_original'"
                             />
                             <label class="config-option__tab-label" for="stereo_mode_RowInterlaced">RowInt</label>
                             <input type="radio"
@@ -742,7 +742,7 @@
                                 id="stereo_mode_RowInterlacedReversed"
                                 style="nav-left: #stereo_mode_RowInterlaced; nav-right: #stereo_mode_ColumnInterlaced; nav-up: #culling_off; nav-down: #apply_button;"
                                 data-style-nav-up="advanced_lighting_option == 'On' ? '#sharpness_input' : '#culling_off'"
-                                data-style-nav-down="stereo_on ? '#stereo_separation_input' : '#apply_button'"
+                                data-style-nav-down="stereo_on ? '#stereo_separation_input' : '#res_original'"
                             />
                             <label class="config-option__tab-label" for="stereo_mode_RowInterlacedReversed">RowInt Rev.</label>
                             <input type="radio"
@@ -754,7 +754,7 @@
                                 id="stereo_mode_ColumnInterlaced"
                                 style="nav-left: #stereo_mode_RowInterlacedReversed; nav-right: #stereo_mode_Checkerboard; nav-up: #culling_off; nav-down: #apply_button;"
                                 data-style-nav-up="advanced_lighting_option == 'On' ? '#sharpness_input' : '#culling_off'"
-                                data-style-nav-down="stereo_on ? '#stereo_separation_input' : '#apply_button'"
+                                data-style-nav-down="stereo_on ? '#stereo_separation_input' : '#res_original'"
                             />
                             <label class="config-option__tab-label" for="stereo_mode_ColumnInterlaced">ColInt</label>
                             <input type="radio"
@@ -766,7 +766,7 @@
                                 id="stereo_mode_Checkerboard"
                                 style="nav-left: #stereo_mode_ColumnInterlaced; nav-right: #stereo_mode_Anaglyph; nav-up: #culling_off; nav-down: #apply_button;"
                                 data-style-nav-up="advanced_lighting_option == 'On' ? '#sharpness_input' : '#culling_off'"
-                                data-style-nav-down="stereo_on ? '#stereo_separation_input' : '#apply_button'"
+                                data-style-nav-down="stereo_on ? '#stereo_separation_input' : '#res_original'"
                             />
                             <label class="config-option__tab-label" for="stereo_mode_Checkerboard">Checker</label>
                             <input type="radio"
@@ -778,7 +778,7 @@
                                 id="stereo_mode_Anaglyph"
                                 style="nav-left: #stereo_mode_Checkerboard; nav-right: #stereo_mode_CrossEye; nav-up: #culling_off; nav-down: #apply_button;"
                                 data-style-nav-up="advanced_lighting_option == 'On' ? '#sharpness_input' : '#culling_off'"
-                                data-style-nav-down="stereo_on ? '#stereo_separation_input' : '#apply_button'"
+                                data-style-nav-down="stereo_on ? '#stereo_separation_input' : '#res_original'"
                             />
                             <label class="config-option__tab-label" for="stereo_mode_Anaglyph">Anaglyph</label>
                             <input type="radio"
@@ -791,7 +791,7 @@
                                 style="nav-left: #stereo_mode_Anaglyph; nav-up: #culling_off; nav-down: #apply_button;"
                                 data-style-nav-right="stereo_leia_offered ? '#stereo_mode_LeiaSR' : 'none'"
                                 data-style-nav-up="advanced_lighting_option == 'On' ? '#sharpness_input' : '#culling_off'"
-                                data-style-nav-down="stereo_on ? '#stereo_separation_input' : '#apply_button'"
+                                data-style-nav-down="stereo_on ? '#stereo_separation_input' : '#res_original'"
                             />
                             <label class="config-option__tab-label" for="stereo_mode_CrossEye">Cross-eye</label>
                             <input type="radio" data-if="stereo_leia_offered"
@@ -803,7 +803,7 @@
                                 id="stereo_mode_LeiaSR"
                                 style="nav-left: #stereo_mode_CrossEye; nav-right: none; nav-up: #culling_off; nav-down: #apply_button;"
                                 data-style-nav-up="advanced_lighting_option == 'On' ? '#sharpness_input' : '#culling_off'"
-                                data-style-nav-down="stereo_on ? '#stereo_separation_input' : '#apply_button'"
+                                data-style-nav-down="stereo_on ? '#stereo_separation_input' : '#res_original'"
                             />
                             <label class="config-option__tab-label" data-if="stereo_leia_offered" for="stereo_mode_LeiaSR">Leia SR</label>
                         </div>
@@ -962,7 +962,7 @@
                                 min="100"
                                 max="200"
                                 step="5"
-                                style="flex: 1; margin: 0dp; nav-up: #stereo_ghost_floor_input; nav-down: #apply_button;"
+                                style="flex: 1; margin: 0dp; nav-up: #stereo_ghost_floor_input; nav-down: #res_original;"
                                 data-value="stereo_gamma"
                             />
                         </div>
