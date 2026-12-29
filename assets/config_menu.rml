@@ -36,7 +36,7 @@
 			<div class="centered-page" onclick="close_config_menu_backdrop">
 				<div class="centered-page__modal">
 					<tabset class="tabs" id="config_tabset">
-						<tab class="tab" autofocus id="tab_general" style="nav-down: #rumble_strength_input">
+						<tab class="tab" autofocus id="tab_general">
 							<div>General</div>
 							<div class="tab__indicator"></div>
 						</tab>
@@ -50,14 +50,14 @@
 						<panel class="config" data-model="controls_model">
 							<template src="config-menu__controls" />
 						</panel>
-						<tab class="tab" id="tab_graphics" style="nav-down: #res_original">
+						<tab class="tab" id="tab_graphics">
 							<div>Graphics</div>
 							<div class="tab__indicator"></div>
 						</tab>
 						<panel class="config" data-model="graphics_model">
 							<template src="config-menu__graphics" />
 						</panel>
-						<tab class="tab" id="tab_sound" style="nav-down: #main_volume_input">
+						<tab class="tab" id="tab_sound">
 							<div>Sound</div>
 							<div class="tab__indicator"></div>
 						</tab>

@@ -941,27 +941,30 @@ public:
                 graphics_model_handle.DirtyVariable(name);
                 graphics_model_handle.DirtyVariable("options_changed");
             };
-            constructor.BindFunc("stereo_mode",
-                [](Rml::Variant& out) { out = int(pending().mode); },
-                [dirty](const Rml::Variant& in) {
-                    uint32_t count = 0;
-                    zelda64::stereo::modes(&count);
-                    pending().mode = uint32_t(std::clamp(in.Get<int>(), 0, int(count) - 1));
-                    dirty("stereo_mode");
-                    dirty("stereo_mode_label");
-                    dirty("stereo_on");
-                });
-            constructor.BindFunc("stereo_mode_max",
-                [](Rml::Variant& out) {
-                    uint32_t count = 0;
-                    zelda64::stereo::modes(&count);
-                    out = int(count) - 1;
-                });
-            constructor.BindFunc("stereo_mode_label",
+            // The mode as a list of radio buttons: its id is the radio's value.
+            constructor.BindFunc("stereo_mode_id",
                 [](Rml::Variant& out) {
                     uint32_t count = 0;
                     const zelda64::stereo::ModeInfo* modes = zelda64::stereo::modes(&count);
-                    out = Rml::String(modes[std::min(pending().mode, count - 1)].label);
+                    out = Rml::String(modes[std::min(pending().mode, count - 1)].id);
+                },
+                [dirty](const Rml::Variant& in) {
+                    uint32_t count = 0;
+                    const zelda64::stereo::ModeInfo* modes = zelda64::stereo::modes(&count);
+                    const Rml::String id = in.Get<Rml::String>();
+                    for (uint32_t i = 0; i < count; i++) {
+                        if (id == modes[i].id) {
+                            pending().mode = i;
+                        }
+                    }
+                    dirty("stereo_mode_id");
+                    dirty("stereo_on");
+                });
+            constructor.BindFunc("stereo_leia_offered",
+                [](Rml::Variant& out) {
+                    uint32_t count = 0;
+                    const zelda64::stereo::ModeInfo* modes = zelda64::stereo::modes(&count);
+                    out = std::string(modes[count - 1].id) == "LeiaSR";
                 });
             constructor.BindFunc("stereo_on",
                 [](Rml::Variant& out) { out = pending().mode != 0; });
