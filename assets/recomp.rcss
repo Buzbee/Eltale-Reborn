@@ -854,6 +854,9 @@ scrollbarhorizontal sliderbar {
 .config-option__title {
   padding: 0 12dp;
 }
+.config-option__title--focused-below {
+  color: #F86039;
+}
 
 .config-option__radio-tabs,
 .config-option__list {

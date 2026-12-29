@@ -2,6 +2,7 @@
 #include <cstdio>
 
 #include "recomp_ui.h"
+#include "ui_rml_hacks.hpp"
 #include "recomp_input.h"
 #include "zelda_sound.h"
 #include "zelda_config.h"
@@ -777,6 +778,51 @@ Rml::Element* recompui::get_child_by_tag(Rml::Element* parent, const std::string
 // Where Down from the tab bar goes: the first control of the tab that is showing. It is set on every tab, since the focused
 // tab need not be the showing one. The controller's automatic navigation does not find the General and Sound sliders from
 // the tabs, and picks Apply before the Graphics rows. (The Mods tab's is set from its list, ui_mod_menu.cpp.)
+static Rml::Element* find_last_focusable_element(Rml::Element* element) {
+    if (element->GetId() == "apply_button") {
+        return nullptr;
+    }
+
+    RecompRml::CanFocus can_focus = RecompRml::CanFocusElement(element);
+    if (can_focus == RecompRml::CanFocus::Yes) {
+        return element;
+    }
+
+    for (int i = element->GetNumChildren() - 1; i >= 0; i--) {
+        if (Rml::Element* focusable = find_last_focusable_element(element->GetChild(i))) {
+            return focusable;
+        }
+    }
+    return nullptr;
+}
+
+static void set_config_tabset_last_row_nav(int tab_index) {
+    Rml::ElementTabSet* tabset = recompui::get_config_tabset();
+    Rml::Element* tabs = recompui::get_child_by_tag(tabset, "tabs");
+    Rml::Element* panels = recompui::get_child_by_tag(tabset, "panels");
+    if (tabs == nullptr || panels == nullptr || tab_index < 0 || tab_index >= panels->GetNumChildren()) {
+        return;
+    }
+
+    Rml::Element* last = find_last_focusable_element(panels->GetChild(tab_index));
+    if (last == nullptr) {
+        for (int i = 0; i < tabs->GetNumChildren(); i++) {
+            tabs->GetChild(i)->SetProperty(Rml::PropertyId::NavUp, Rml::Style::Nav::Auto);
+        }
+        return;
+    }
+
+    std::string last_id = last->GetId();
+    if (last_id.empty()) {
+        last_id = "config_tab_last_" + std::to_string(tab_index);
+        last->SetId(last_id);
+    }
+    const Rml::Property nav_up{ Rml::String("#") + last_id, Rml::Unit::STRING };
+    for (int i = 0; i < tabs->GetNumChildren(); i++) {
+        tabs->GetChild(i)->SetProperty(Rml::PropertyId::NavUp, nav_up);
+    }
+}
+
 static void set_config_tabset_first_row_nav(int tab_index) {
     const char* target = nullptr;
     if (tab_index == recompui::config_tab_to_index(recompui::ConfigTab::General)) {
@@ -805,6 +851,7 @@ static void set_config_tabset_first_row_nav(int tab_index) {
             tabs->GetChild(i)->SetProperty(Rml::PropertyId::NavDown, Rml::Style::Nav::Auto);
         }
     }
+    set_config_tabset_last_row_nav(tab_index);
 }
 
 class ConfigTabsetListener : public Rml::EventListener {
