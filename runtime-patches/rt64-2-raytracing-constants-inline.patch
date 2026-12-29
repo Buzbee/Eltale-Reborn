@@ -1,0 +1,22 @@
+diff --git a/src/render/rt64_raytracing_resources.h b/src/render/rt64_raytracing_resources.h
+index cab78c7..563e618 100644
+--- a/src/render/rt64_raytracing_resources.h
++++ b/src/render/rt64_raytracing_resources.h
+@@ -407,7 +407,7 @@ namespace RT64 {
+         // passes write this frame's samples to filteredDirectLightTexture[1] and filteredIndirectLightTexture[1];
+         // RtTemporalCS blends them into directLightTexture and indirectLightTexture, and RtDenoiseCS filters those into
+         // filteredDirectLightTexture[1] and filteredIndirectLightTexture[1] for ComposePS.
+-        static const uint32_t MaxDenoisePasses = 5;
++        static constexpr uint32_t MaxDenoisePasses = 5;
+         uint32_t lightSamplesLevel = 0;
+         uint32_t denoiserLevel = 0;
+         uint32_t accumulationLevel = 0;
+@@ -610,7 +610,7 @@ namespace RT64 {
+         std::unordered_map<uint64_t, uint8_t> decalBadChecks;
+         static const uint32_t DecalFallbackRetryFrames = 1800;
+         // The decals whose camera hits the last capture counted (RtParams.diagDecal0-5).
+-        static const uint32_t DiagDecalSlots = 6;
++        static constexpr uint32_t DiagDecalSlots = 6;
+         RaytracingScene::DecalInfo diagDecals[DiagDecalSlots] = {};
+         uint32_t diagDecalCount = 0;
+         // Decal check: every few seconds the camera hits of a few decals are counted and read back (counters only).
