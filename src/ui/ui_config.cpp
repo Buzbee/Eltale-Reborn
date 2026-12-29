@@ -926,7 +926,11 @@ public:
                     return;
                 }
                 if (event.GetId() == Rml::EventId::Focus) {
-                    event.GetTargetElement()->ScrollIntoView(Rml::ScrollIntoViewOptions{
+                    Rml::Element* option = event.GetTargetElement()->Closest(".config-option");
+                    if (option == nullptr) {
+                        option = event.GetTargetElement();
+                    }
+                    option->ScrollIntoView(Rml::ScrollIntoViewOptions{
                         Rml::ScrollAlignment::Nearest,
                         Rml::ScrollAlignment::Nearest
                     });
