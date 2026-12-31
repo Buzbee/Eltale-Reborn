@@ -130,6 +130,22 @@ namespace zelda64 {
     SaveStatesMode get_save_states_mode();
     void set_save_states_mode(SaveStatesMode mode);
 
+    // How an action's two-button controller combo is pressed: both at the same time, or the first held, then the second.
+    enum class SaveStateComboMode {
+        Together,
+        HoldFirst,
+        OptionCount
+    };
+
+    NLOHMANN_JSON_SERIALIZE_ENUM(zelda64::SaveStateComboMode, {
+        {zelda64::SaveStateComboMode::Together, "Together"},
+        {zelda64::SaveStateComboMode::HoldFirst, "HoldFirst"}
+    });
+
+    // The actions: 0 save, 1 load, 2 next slot.
+    SaveStateComboMode get_save_state_combo_mode(int action);
+    void set_save_state_combo_mode(int action, SaveStateComboMode mode);
+
     enum class SaveStateNotificationsMode {
         On,
         Off,

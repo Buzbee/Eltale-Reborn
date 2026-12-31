@@ -680,9 +680,9 @@
                                 data-checked="stereo_mode_id"
                                 value="Off"
                                 id="stereo_mode_input"
-                                style="nav-left: none; nav-right: #stereo_mode_SideBySide; nav-up: #culling_off; nav-down: #apply_button;"
+                                style="nav-left: none; nav-right: #stereo_mode_SideBySide; nav-up: #culling_off; nav-down: #save_states_mode_on;"
                                 data-style-nav-up="advanced_lighting_option == 'On' ? '#sharpness_input' : '#culling_off'"
-                                data-style-nav-down="stereo_on ? '#stereo_separation_input' : '#res_original'"
+                                data-style-nav-down="stereo_on ? '#stereo_separation_input' : '#save_states_mode_on'"
                             />
                             <label class="config-option__tab-label" for="stereo_mode_input">Off</label>
                             <input type="radio"
@@ -692,9 +692,9 @@
                                 data-checked="stereo_mode_id"
                                 value="SideBySide"
                                 id="stereo_mode_SideBySide"
-                                style="nav-left: #stereo_mode_input; nav-right: #stereo_mode_SideBySideFull; nav-up: #culling_off; nav-down: #apply_button;"
+                                style="nav-left: #stereo_mode_input; nav-right: #stereo_mode_SideBySideFull; nav-up: #culling_off; nav-down: #save_states_mode_on;"
                                 data-style-nav-up="advanced_lighting_option == 'On' ? '#sharpness_input' : '#culling_off'"
-                                data-style-nav-down="stereo_on ? '#stereo_separation_input' : '#res_original'"
+                                data-style-nav-down="stereo_on ? '#stereo_separation_input' : '#save_states_mode_on'"
                             />
                             <label class="config-option__tab-label" for="stereo_mode_SideBySide">SbS</label>
                             <input type="radio"
@@ -704,9 +704,9 @@
                                 data-checked="stereo_mode_id"
                                 value="SideBySideFull"
                                 id="stereo_mode_SideBySideFull"
-                                style="nav-left: #stereo_mode_SideBySide; nav-right: #stereo_mode_TopAndBottom; nav-up: #culling_off; nav-down: #apply_button;"
+                                style="nav-left: #stereo_mode_SideBySide; nav-right: #stereo_mode_TopAndBottom; nav-up: #culling_off; nav-down: #save_states_mode_on;"
                                 data-style-nav-up="advanced_lighting_option == 'On' ? '#sharpness_input' : '#culling_off'"
-                                data-style-nav-down="stereo_on ? '#stereo_separation_input' : '#res_original'"
+                                data-style-nav-down="stereo_on ? '#stereo_separation_input' : '#save_states_mode_on'"
                             />
                             <label class="config-option__tab-label" for="stereo_mode_SideBySideFull">SbS (Full)</label>
                             <input type="radio"
@@ -716,9 +716,9 @@
                                 data-checked="stereo_mode_id"
                                 value="TopAndBottom"
                                 id="stereo_mode_TopAndBottom"
-                                style="nav-left: #stereo_mode_SideBySideFull; nav-right: #stereo_mode_RowInterlaced; nav-up: #culling_off; nav-down: #apply_button;"
+                                style="nav-left: #stereo_mode_SideBySideFull; nav-right: #stereo_mode_RowInterlaced; nav-up: #culling_off; nav-down: #save_states_mode_on;"
                                 data-style-nav-up="advanced_lighting_option == 'On' ? '#sharpness_input' : '#culling_off'"
-                                data-style-nav-down="stereo_on ? '#stereo_separation_input' : '#res_original'"
+                                data-style-nav-down="stereo_on ? '#stereo_separation_input' : '#save_states_mode_on'"
                             />
                             <label class="config-option__tab-label" for="stereo_mode_TopAndBottom">TaB</label>
                             <input type="radio"
@@ -728,9 +728,9 @@
                                 data-checked="stereo_mode_id"
                                 value="RowInterlaced"
                                 id="stereo_mode_RowInterlaced"
-                                style="nav-left: #stereo_mode_TopAndBottom; nav-right: #stereo_mode_RowInterlacedReversed; nav-up: #culling_off; nav-down: #apply_button;"
+                                style="nav-left: #stereo_mode_TopAndBottom; nav-right: #stereo_mode_RowInterlacedReversed; nav-up: #culling_off; nav-down: #save_states_mode_on;"
                                 data-style-nav-up="advanced_lighting_option == 'On' ? '#sharpness_input' : '#culling_off'"
-                                data-style-nav-down="stereo_on ? '#stereo_separation_input' : '#res_original'"
+                                data-style-nav-down="stereo_on ? '#stereo_separation_input' : '#save_states_mode_on'"
                             />
                             <label class="config-option__tab-label" for="stereo_mode_RowInterlaced">RowInt</label>
                             <input type="radio"
@@ -740,9 +740,9 @@
                                 data-checked="stereo_mode_id"
                                 value="RowInterlacedReversed"
                                 id="stereo_mode_RowInterlacedReversed"
-                                style="nav-left: #stereo_mode_RowInterlaced; nav-right: #stereo_mode_ColumnInterlaced; nav-up: #culling_off; nav-down: #apply_button;"
+                                style="nav-left: #stereo_mode_RowInterlaced; nav-right: #stereo_mode_ColumnInterlaced; nav-up: #culling_off; nav-down: #save_states_mode_on;"
                                 data-style-nav-up="advanced_lighting_option == 'On' ? '#sharpness_input' : '#culling_off'"
-                                data-style-nav-down="stereo_on ? '#stereo_separation_input' : '#res_original'"
+                                data-style-nav-down="stereo_on ? '#stereo_separation_input' : '#save_states_mode_on'"
                             />
                             <label class="config-option__tab-label" for="stereo_mode_RowInterlacedReversed">RowInt Rev.</label>
                             <input type="radio"
@@ -752,9 +752,9 @@
                                 data-checked="stereo_mode_id"
                                 value="ColumnInterlaced"
                                 id="stereo_mode_ColumnInterlaced"
-                                style="nav-left: #stereo_mode_RowInterlacedReversed; nav-right: #stereo_mode_Checkerboard; nav-up: #culling_off; nav-down: #apply_button;"
+                                style="nav-left: #stereo_mode_RowInterlacedReversed; nav-right: #stereo_mode_Checkerboard; nav-up: #culling_off; nav-down: #save_states_mode_on;"
                                 data-style-nav-up="advanced_lighting_option == 'On' ? '#sharpness_input' : '#culling_off'"
-                                data-style-nav-down="stereo_on ? '#stereo_separation_input' : '#res_original'"
+                                data-style-nav-down="stereo_on ? '#stereo_separation_input' : '#save_states_mode_on'"
                             />
                             <label class="config-option__tab-label" for="stereo_mode_ColumnInterlaced">ColInt</label>
                             <input type="radio"
@@ -764,9 +764,9 @@
                                 data-checked="stereo_mode_id"
                                 value="Checkerboard"
                                 id="stereo_mode_Checkerboard"
-                                style="nav-left: #stereo_mode_ColumnInterlaced; nav-right: #stereo_mode_Anaglyph; nav-up: #culling_off; nav-down: #apply_button;"
+                                style="nav-left: #stereo_mode_ColumnInterlaced; nav-right: #stereo_mode_Anaglyph; nav-up: #culling_off; nav-down: #save_states_mode_on;"
                                 data-style-nav-up="advanced_lighting_option == 'On' ? '#sharpness_input' : '#culling_off'"
-                                data-style-nav-down="stereo_on ? '#stereo_separation_input' : '#res_original'"
+                                data-style-nav-down="stereo_on ? '#stereo_separation_input' : '#save_states_mode_on'"
                             />
                             <label class="config-option__tab-label" for="stereo_mode_Checkerboard">Checker</label>
                             <input type="radio"
@@ -776,9 +776,9 @@
                                 data-checked="stereo_mode_id"
                                 value="Anaglyph"
                                 id="stereo_mode_Anaglyph"
-                                style="nav-left: #stereo_mode_Checkerboard; nav-right: #stereo_mode_CrossEye; nav-up: #culling_off; nav-down: #apply_button;"
+                                style="nav-left: #stereo_mode_Checkerboard; nav-right: #stereo_mode_CrossEye; nav-up: #culling_off; nav-down: #save_states_mode_on;"
                                 data-style-nav-up="advanced_lighting_option == 'On' ? '#sharpness_input' : '#culling_off'"
-                                data-style-nav-down="stereo_on ? '#stereo_separation_input' : '#res_original'"
+                                data-style-nav-down="stereo_on ? '#stereo_separation_input' : '#save_states_mode_on'"
                             />
                             <label class="config-option__tab-label" for="stereo_mode_Anaglyph">Anaglyph</label>
                             <input type="radio"
@@ -791,7 +791,7 @@
                                 style="nav-left: #stereo_mode_Anaglyph; nav-up: #culling_off; nav-down: #apply_button;"
                                 data-style-nav-right="stereo_leia_offered ? '#stereo_mode_LeiaSR' : 'none'"
                                 data-style-nav-up="advanced_lighting_option == 'On' ? '#sharpness_input' : '#culling_off'"
-                                data-style-nav-down="stereo_on ? '#stereo_separation_input' : '#res_original'"
+                                data-style-nav-down="stereo_on ? '#stereo_separation_input' : '#save_states_mode_on'"
                             />
                             <label class="config-option__tab-label" for="stereo_mode_CrossEye">Cross-eye</label>
                             <input type="radio" data-if="stereo_leia_offered"
@@ -801,9 +801,9 @@
                                 data-checked="stereo_mode_id"
                                 value="LeiaSR"
                                 id="stereo_mode_LeiaSR"
-                                style="nav-left: #stereo_mode_CrossEye; nav-right: none; nav-up: #culling_off; nav-down: #apply_button;"
+                                style="nav-left: #stereo_mode_CrossEye; nav-right: none; nav-up: #culling_off; nav-down: #save_states_mode_on;"
                                 data-style-nav-up="advanced_lighting_option == 'On' ? '#sharpness_input' : '#culling_off'"
-                                data-style-nav-down="stereo_on ? '#stereo_separation_input' : '#res_original'"
+                                data-style-nav-down="stereo_on ? '#stereo_separation_input' : '#save_states_mode_on'"
                             />
                             <label class="config-option__tab-label" data-if="stereo_leia_offered" for="stereo_mode_LeiaSR">Leia SR</label>
                         </div>
@@ -962,13 +962,163 @@
                                 min="100"
                                 max="200"
                                 step="5"
-                                style="flex: 1; margin: 0dp; nav-up: #stereo_ghost_floor_input; nav-down: #res_original;"
+                                style="flex: 1; margin: 0dp; nav-up: #stereo_ghost_floor_input; nav-down: #save_states_mode_on;"
                                 data-value="stereo_gamma"
                             />
                         </div>
                     </div>
+
+                    <div class="config-option" data-event-mouseover="set_cur_config_index(40)">
+                        <label class="config-option__title">Save States</label>
+                        <div class="config-option__list">
+                            <input type="radio"
+                                data-event-blur="set_cur_config_index(-1)"
+                                data-event-focus="set_cur_config_index(40)"
+                                name="save_states_mode"
+                                data-checked="save_states_mode"
+                                value="On"
+                                id="save_states_mode_on"
+                                style="nav-up: #stereo_mode_input; nav-down: #save_state_notifications_mode_on"
+                                data-style-nav-up="stereo_on ? '#stereo_gamma_input' : '#stereo_mode_input'"
+                            />
+                            <label class="config-option__tab-label" for="save_states_mode_on">On</label>
+                            <input type="radio"
+                                data-event-blur="set_cur_config_index(-1)"
+                                data-event-focus="set_cur_config_index(40)"
+                                name="save_states_mode"
+                                data-checked="save_states_mode"
+                                value="Off"
+                                id="save_states_mode_off"
+                                style="nav-up: #stereo_mode_input; nav-down: #save_state_notifications_mode_off"
+                                data-style-nav-up="stereo_on ? '#stereo_gamma_input' : '#stereo_mode_input'"
+                            />
+                            <label class="config-option__tab-label" for="save_states_mode_off">Off</label>
+                        </div>
+                    </div>
+
+                    <div class="config-option" data-event-mouseover="set_cur_config_index(41)">
+                        <label class="config-option__title">Save State Notifications</label>
+                        <div class="config-option__list">
+                            <input type="radio"
+                                data-event-blur="set_cur_config_index(-1)"
+                                data-event-focus="set_cur_config_index(41)"
+                                name="save_state_notifications_mode"
+                                data-checked="save_state_notifications_mode"
+                                value="On"
+                                id="save_state_notifications_mode_on"
+                                style="nav-up: #save_states_mode_on; nav-down: #save_state_combo_together"
+                            />
+                            <label class="config-option__tab-label" for="save_state_notifications_mode_on">On</label>
+                            <input type="radio"
+                                data-event-blur="set_cur_config_index(-1)"
+                                data-event-focus="set_cur_config_index(41)"
+                                name="save_state_notifications_mode"
+                                data-checked="save_state_notifications_mode"
+                                value="Off"
+                                id="save_state_notifications_mode_off"
+                                style="nav-up: #save_states_mode_off; nav-down: #save_state_combo_hold_first"
+                            />
+                            <label class="config-option__tab-label" for="save_state_notifications_mode_off">Off</label>
+                        </div>
+                    </div>
+
+                    <div class="config-option" data-event-mouseover="set_cur_config_index(42)">
+                        <label class="config-option__title">Save State Combo</label>
+                        <div class="config-option__list">
+                            <input type="radio"
+                                data-event-blur="set_cur_config_index(-1)"
+                                data-event-focus="set_cur_config_index(42)"
+                                name="save_state_combo"
+                                data-checked="save_state_combo"
+                                value="Together"
+                                id="save_state_combo_together"
+                                style="nav-up: #save_state_notifications_mode_on; nav-down: #load_state_combo_together"
+                            />
+                            <label class="config-option__tab-label" for="save_state_combo_together">Together</label>
+                            <input type="radio"
+                                data-event-blur="set_cur_config_index(-1)"
+                                data-event-focus="set_cur_config_index(42)"
+                                name="save_state_combo"
+                                data-checked="save_state_combo"
+                                value="HoldFirst"
+                                id="save_state_combo_hold_first"
+                                style="nav-up: #save_state_notifications_mode_off; nav-down: #load_state_combo_hold_first"
+                            />
+                            <label class="config-option__tab-label" for="save_state_combo_hold_first">Hold First</label>
+                        </div>
+                    </div>
+
+                    <div class="config-option" data-event-mouseover="set_cur_config_index(43)">
+                        <label class="config-option__title">Load State Combo</label>
+                        <div class="config-option__list">
+                            <input type="radio"
+                                data-event-blur="set_cur_config_index(-1)"
+                                data-event-focus="set_cur_config_index(43)"
+                                name="load_state_combo"
+                                data-checked="load_state_combo"
+                                value="Together"
+                                id="load_state_combo_together"
+                                style="nav-up: #save_state_combo_together; nav-down: #next_slot_combo_together"
+                            />
+                            <label class="config-option__tab-label" for="load_state_combo_together">Together</label>
+                            <input type="radio"
+                                data-event-blur="set_cur_config_index(-1)"
+                                data-event-focus="set_cur_config_index(43)"
+                                name="load_state_combo"
+                                data-checked="load_state_combo"
+                                value="HoldFirst"
+                                id="load_state_combo_hold_first"
+                                style="nav-up: #save_state_combo_hold_first; nav-down: #next_slot_combo_hold_first"
+                            />
+                            <label class="config-option__tab-label" for="load_state_combo_hold_first">Hold First</label>
+                        </div>
+                    </div>
+
+                    <div class="config-option" data-event-mouseover="set_cur_config_index(44)">
+                        <label class="config-option__title">Next Slot Combo</label>
+                        <div class="config-option__list">
+                            <input type="radio"
+                                data-event-blur="set_cur_config_index(-1)"
+                                data-event-focus="set_cur_config_index(44)"
+                                name="next_slot_combo"
+                                data-checked="next_slot_combo"
+                                value="Together"
+                                id="next_slot_combo_together"
+                                style="nav-up: #load_state_combo_together; nav-down: #res_original"
+                            />
+                            <label class="config-option__tab-label" for="next_slot_combo_together">Together</label>
+                            <input type="radio"
+                                data-event-blur="set_cur_config_index(-1)"
+                                data-event-focus="set_cur_config_index(44)"
+                                name="next_slot_combo"
+                                data-checked="next_slot_combo"
+                                value="HoldFirst"
+                                id="next_slot_combo_hold_first"
+                                style="nav-up: #load_state_combo_hold_first; nav-down: #res_original"
+                            />
+                            <label class="config-option__tab-label" for="next_slot_combo_hold_first">Hold First</label>
+                        </div>
+                    </div>
                 </div>
                 <div class="config__wrapper">
+                    <p data-if="cur_config_index == 40">
+                        Save states, as in an emulator, to try a risky part again. <b>F5</b> saves the game to the current slot, <b>F7</b> loads it back and <b>F6</b> picks the next slot (1 to 9). A state is a file in the savestates folder beside the settings. It holds the game's memory, its threads and its clock, not the game's own save file, and what the patches remember from the last frame is not in it, so the first frame after a load can be off.
+                        <br />
+                        <br />
+                        <b>On:</b> the keys work. <b>Off:</b> nothing, as in the game.
+                    </p>
+                    <p data-if="cur_config_index == 41">
+                        Shows a line in the top left corner when a save state is saved or loaded and when another slot is picked. With <b>Off</b> they are not shown; a line saying one could not be saved or loaded still is.
+                    </p>
+                    <p data-if="cur_config_index == 42">
+                        How the controller combo is pressed, when both controller slots of the action are bound in the Controls tab. <b>Together:</b> both buttons go down at the same time. <b>Hold First:</b> hold the first button, then press the second. One button alone just presses it.
+                    </p>
+                    <p data-if="cur_config_index == 43">
+                        How the controller combo is pressed, when both controller slots of the action are bound in the Controls tab. <b>Together:</b> both buttons go down at the same time. <b>Hold First:</b> hold the first button, then press the second. One button alone just presses it.
+                    </p>
+                    <p data-if="cur_config_index == 44">
+                        How the controller combo is pressed, when both controller slots of the action are bound in the Controls tab. <b>Together:</b> both buttons go down at the same time. <b>Hold First:</b> hold the first button, then press the second. One button alone just presses it.
+                    </p>
                     <p data-if="cur_config_index == 0">
                         Sets the output resolution of the game. <b>Original</b> matches the game's original 240p resolution. <b>Original 2x</b> will render at 480p. <b>Auto</b> will scale based on the game window's resolution.
                     </p>
@@ -1080,9 +1230,7 @@
                         data-attrif-disabled="!options_changed"
                         onclick="apply_options"
                         id="apply_button"
-                        style="nav-up:#stereo_mode_input"
-                        data-style-nav-up="stereo_on ? '#stereo_gamma_input' : '#stereo_mode_input'"
-                    >
+                        style="nav-up:#next_slot_combo_together">
                         <div class="button__label">Apply<span class="prompt-font-sm">{{gfx_help__apply}}</span></div>
                     </button>
                 </div>
