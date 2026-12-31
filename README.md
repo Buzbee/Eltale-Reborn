@@ -32,7 +32,7 @@ first shows and when the Mods menu is refreshed, each pack not yet converted get
 2x or 4x, bicubic, 4x is large? Output: a texture pack folder, or an RT64 texture pack file, `.rtz`). RT64 finds each texture by
 its Rice hash as the game loads it, so the pack needs nothing dumped first. A declined pack is not asked about again (until the
 file changes), and a converted one is turned on as any new mod. `tools/texture_packs/` converts the same packs from the command
-line (`htc_to_rtz.py`). The changes to RT64 are in `runtime-patches/`.
+line (`htc_to_rtz.py`). The changes to RT64 are in `runtime-patches/`, and Leia SR's binding to the SR Platform is `eltale_leia_sr.dll` (`src/leia/`, built through `lib/SR-lib`).
 
 ## Save states
 
@@ -47,7 +47,7 @@ couldn't be is always shown. `savestates_log.txt` next to the settings has each 
 
 ## Stereoscopic 3D
 
-The graphics menu has Stereoscopic 3D options, off by default: the world drawn once per eye and packed for the display (side by side, side by side full, top and bottom, cross-eyed, interlaced rows or columns, checkerboard, red/cyan anaglyph, or a Leia SR display on Windows), with Separation, Convergence, HUD Depth, Auto Convergence and options to reduce ghosting. Stereo drawing roughly doubles the GPU cost and turns MSAA off while it is on. The settings are saved in `stereo.json` next to the other settings. The changes to RT64 are in `runtime-patches/`.
+The graphics menu has Stereoscopic 3D options, off by default: the world drawn once per eye and packed for the display (side by side, side by side full, top and bottom, cross-eyed, interlaced rows or columns, checkerboard, red/cyan anaglyph, or a Leia SR display on Windows), with Separation, Convergence, HUD Depth, Auto Convergence and options to reduce ghosting. Stereo drawing roughly doubles the GPU cost and turns MSAA off while it is on. The settings are saved in `stereo.json` next to the other settings. The changes to RT64 are in `runtime-patches/`, and Leia SR's binding to the SR Platform is `eltale_leia_sr.dll` (`src/leia/`, built through `lib/SR-lib`).
 
 ## Controls
 

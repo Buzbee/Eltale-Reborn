@@ -254,6 +254,25 @@ else()
     )
 endif()
 
+# Leia SR (Simulated Reality) glasses-free output. The SDK binding is eltale_leia_sr.dll (src/leia/eltale_leia_sr.cpp),
+# which RT64 loads at run time from next to the executable: neither the executable nor RT64 links anything of the SDK.
+# It is built against lib/SR-lib (the SDK's CMake package: import libraries only, the SR runtime stays in the player's
+# SR Platform install) and delay-loads the SR DLLs, so it loads, and fails its create() cleanly, on machines without the
+# SR Platform. Windows only; without lib/SR-lib no DLL is built, and the Leia SR mode presents a plain side-by-side pair.
+if (WIN32 AND EXISTS "${CMAKE_SOURCE_DIR}/lib/SR-lib/CMakeLists.txt")
+    add_subdirectory(${CMAKE_SOURCE_DIR}/lib/SR-lib ${CMAKE_BINARY_DIR}/SR-lib)
+endif()
+if (SRLIB_FOUND)
+    add_library(eltale_leia_sr SHARED ${CMAKE_SOURCE_DIR}/src/leia/eltale_leia_sr.cpp)
+    target_include_directories(eltale_leia_sr PRIVATE ${CMAKE_SOURCE_DIR}/lib/rt64/src)
+    target_link_libraries(eltale_leia_sr PRIVATE SRLib::SR d3d12)
+    target_compile_definitions(eltale_leia_sr PRIVATE NOMINMAX WIN32_LEAN_AND_MEAN)
+    srlib_apply_delayload(eltale_leia_sr)
+    # Built with the game: it lands next to the executable, where RT64 looks for it.
+    add_dependencies(Quest64Recompiled eltale_leia_sr)
+    set_target_properties(eltale_leia_sr PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR})
+endif()
+
 if (MSVC)
     # Disable identical code folding, since this breaks mod function patching as multiple functions can get merged into one.
     target_link_options(Quest64Recompiled PRIVATE /OPT:NOICF)
@@ -444,6 +463,10 @@ add_custom_command(TARGET Quest64Recompiled POST_BUILD
 # Debug symbols stay next to the exe in the build tree.
 if (WIN32)
     set(ELTALE_PLAYER_DIST "${CMAKE_SOURCE_DIR}/dist/EltaleReborn-PC")
+    set(ELTALE_LEIA_DLL)
+    if (TARGET eltale_leia_sr)
+        set(ELTALE_LEIA_DLL "$<TARGET_FILE:eltale_leia_sr>")
+    endif()
     add_custom_command(TARGET Quest64Recompiled POST_BUILD
         COMMAND ${CMAKE_COMMAND} -E rm -rf "${ELTALE_PLAYER_DIST}"
         COMMAND ${CMAKE_COMMAND} -E make_directory "${ELTALE_PLAYER_DIST}"
@@ -453,6 +476,7 @@ if (WIN32)
             "${CMAKE_SOURCE_DIR}/lib/rt64/src/contrib/dxc/bin/x64/dxil.dll"
             "${CMAKE_SOURCE_DIR}/lib/rt64/src/contrib/dxc/bin/x64/dxcompiler.dll"
             ${FSR_DLLS}
+            ${ELTALE_LEIA_DLL}
             "${ELTALE_PLAYER_DIST}"
         COMMAND ${CMAKE_COMMAND} -E copy_directory
             "${CMAKE_SOURCE_DIR}/assets"
