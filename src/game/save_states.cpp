@@ -349,41 +349,80 @@ void zelda64::save_states::next_slot() {
     notify_done("Save state slot " + std::to_string(current_slot.load()), true);
 }
 
-// Whether a save state input is held: any of its keyboard keys, or its controller bindings together (two bindings set are a
-// two-button combo, both held; one set, that one). Rebound in the Controls tab like any other input.
-static bool state_input_down(recomp::GameInput input) {
+// How long apart two buttons can go down and still be at the same time, and how long the first is held before the
+// second goes down in the other style (ms).
+static constexpr int64_t combo_window_ms = 150;
+
+struct ActionState {
+    bool key_was_down = false;
+    bool single_was_down[2] = {};
+    bool down[2] = {};
+    int64_t down_at[2] = {};
+    bool both_was_down = false;
+};
+
+// Whether an action fires this frame: a key of its keyboard bindings going down, its controller binding going down (one
+// button), or its combo (two bindings) completed in the style set. Rebound in the Controls tab like any other input.
+static bool action_fires(recomp::GameInput input, ActionState& state, zelda64::SaveStateComboMode style, int64_t now_ms) {
+    bool key_down = false;
     for (size_t i = 0; i < recomp::bindings_per_input; i++) {
-        if (recomp::get_input_digital(recomp::get_input_binding(input, i, recomp::InputDevice::Keyboard))) {
-            return true;
-        }
+        key_down = key_down || recomp::get_input_digital(recomp::get_input_binding(input, i, recomp::InputDevice::Keyboard));
     }
-    size_t set = 0;
-    size_t held = 0;
-    for (size_t i = 0; i < recomp::bindings_per_input; i++) {
+    bool fire = key_down && !state.key_was_down;
+    state.key_was_down = key_down;
+
+    bool bound[2] = {};
+    bool pressed[2] = {};
+    for (size_t i = 0; i < 2 && i < recomp::bindings_per_input; i++) {
         const recomp::InputField field = recomp::get_input_binding(input, i, recomp::InputDevice::Controller);
-        if (field.input_type != 0) {
-            set++;
-            held += recomp::get_input_digital(field) ? 1 : 0;
-        }
+        bound[i] = field.input_type != 0;
+        pressed[i] = bound[i] && recomp::get_input_digital(field);
     }
-    return set > 0 && held == set;
+
+    if (bound[0] && bound[1]) {
+        // A combo, judged when both are down at last: the later button's press.
+        for (size_t i = 0; i < 2; i++) {
+            if (pressed[i] && !state.down[i]) {
+                state.down_at[i] = now_ms;
+            }
+            state.down[i] = pressed[i];
+            state.single_was_down[i] = false;
+        }
+        const bool both = pressed[0] && pressed[1];
+        if (both && !state.both_was_down) {
+            const int64_t gap = state.down_at[1] - state.down_at[0];
+            fire = fire || (style == zelda64::SaveStateComboMode::Together
+                ? (gap <= combo_window_ms && gap >= -combo_window_ms) : (gap >= combo_window_ms));
+        }
+        state.both_was_down = both;
+    }
+    else {
+        // One button, or none: either slot's press is the action.
+        for (size_t i = 0; i < 2; i++) {
+            fire = fire || (pressed[i] && !state.single_was_down[i]);
+            state.single_was_down[i] = pressed[i];
+            state.down[i] = false;
+        }
+        state.both_was_down = false;
+    }
+    return fire;
 }
 
 // F5 saves, F7 loads and F6 picks the next slot (a controller's defaults: both triggers, both bumpers, the left stick's click
-// with the D-pad right), each acting as it goes down. Judged every frame (from the main thread), so a press held while a menu
-// is open doesn't act when it closes.
+// with the D-pad right). Judged every frame (from the main thread), so a press held while a menu is open doesn't act when it
+// closes.
 void zelda64::save_states::poll() {
     if (zelda64::get_save_states_mode() != zelda64::SaveStatesMode::On) {
         return;
     }
-    static bool was_down[3] = {};
+    static ActionState states[3];
     static const recomp::GameInput inputs[3] = {
         recomp::GameInput::SAVE_STATE, recomp::GameInput::LOAD_STATE, recomp::GameInput::NEXT_STATE_SLOT };
+    const int64_t now_ms = std::chrono::duration_cast<std::chrono::milliseconds>(
+        std::chrono::steady_clock::now().time_since_epoch()).count();
     const bool active = ultramodern::is_game_started() && !recompui::is_context_capturing_input();
     for (int i = 0; i < 3; i++) {
-        const bool down = state_input_down(inputs[i]);
-        const bool fire = down && !was_down[i] && active;
-        was_down[i] = down;
+        const bool fire = action_fires(inputs[i], states[i], zelda64::get_save_state_combo_mode(i), now_ms) && active;
         if (!fire) {
             continue;
         }

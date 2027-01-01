@@ -2,6 +2,7 @@
 #include <cstdio>
 
 #include "recomp_ui.h"
+#include "ui_rml_hacks.hpp"
 #include "recomp_input.h"
 #include "zelda_sound.h"
 #include "zelda_config.h"
@@ -255,6 +256,7 @@ struct ControlOptionsContext {
     zelda64::RtDebugKeysMode rt_debug_keys_mode;
     zelda64::SaveStatesMode save_states_mode;
     zelda64::SaveStateNotificationsMode save_state_notifications_mode;
+    zelda64::SaveStateComboMode save_state_combos[3];
     zelda64::RadioBoxMode radio_comm_box_mode;
     zelda64::AimInvertMode invert_y_axis_mode;
     zelda64::AimInvertMode analog_camera_invert_mode;
@@ -349,14 +351,25 @@ void zelda64::set_film_grain_mode(zelda64::FilmGrainMode mode) {
     }
 }
 
+zelda64::SaveStateComboMode zelda64::get_save_state_combo_mode(int action) {
+    return control_options_context.save_state_combos[action];
+}
+
+void zelda64::set_save_state_combo_mode(int action, zelda64::SaveStateComboMode mode) {
+    control_options_context.save_state_combos[action] = mode;
+    if (graphics_model_handle) {
+        graphics_model_handle.DirtyAllVariables();
+    }
+}
+
 zelda64::SaveStatesMode zelda64::get_save_states_mode() {
     return control_options_context.save_states_mode;
 }
 
 void zelda64::set_save_states_mode(zelda64::SaveStatesMode mode) {
     control_options_context.save_states_mode = mode;
-    if (general_model_handle) {
-        general_model_handle.DirtyVariable("save_states_mode");
+    if (graphics_model_handle) {
+        graphics_model_handle.DirtyVariable("save_states_mode");
     }
 }
 
@@ -366,8 +379,8 @@ zelda64::SaveStateNotificationsMode zelda64::get_save_state_notifications_mode()
 
 void zelda64::set_save_state_notifications_mode(zelda64::SaveStateNotificationsMode mode) {
     control_options_context.save_state_notifications_mode = mode;
-    if (general_model_handle) {
-        general_model_handle.DirtyVariable("save_state_notifications_mode");
+    if (graphics_model_handle) {
+        graphics_model_handle.DirtyVariable("save_state_notifications_mode");
     }
 }
 
@@ -777,6 +790,70 @@ Rml::Element* recompui::get_child_by_tag(Rml::Element* parent, const std::string
 // Where Down from the tab bar goes: the first control of the tab that is showing. It is set on every tab, since the focused
 // tab need not be the showing one. The controller's automatic navigation does not find the General and Sound sliders from
 // the tabs, and picks Apply before the Graphics rows. (The Mods tab's is set from its list, ui_mod_menu.cpp.)
+static Rml::Element* find_last_focusable_element(Rml::Element* element) {
+    if (element->GetId() == "apply_button") {
+        return nullptr;
+    }
+
+    RecompRml::CanFocus can_focus = RecompRml::CanFocusElement(element);
+    if (can_focus == RecompRml::CanFocus::Yes) {
+        return element;
+    }
+
+    for (int i = element->GetNumChildren() - 1; i >= 0; i--) {
+        if (Rml::Element* focusable = find_last_focusable_element(element->GetChild(i))) {
+            return focusable;
+        }
+    }
+    return nullptr;
+}
+
+static void set_nav_down_for_focusable_elements(Rml::Element* element, const Rml::Property& nav_down) {
+    if (RecompRml::CanFocusElement(element) == RecompRml::CanFocus::Yes) {
+        element->SetProperty(Rml::PropertyId::NavDown, nav_down);
+    }
+    for (int i = 0; i < element->GetNumChildren(); i++) {
+        set_nav_down_for_focusable_elements(element->GetChild(i), nav_down);
+    }
+}
+
+static void set_config_tabset_last_row_nav(int tab_index, const char* first_target) {
+    Rml::ElementTabSet* tabset = recompui::get_config_tabset();
+    Rml::Element* tabs = recompui::get_child_by_tag(tabset, "tabs");
+    Rml::Element* panels = recompui::get_child_by_tag(tabset, "panels");
+    if (tabs == nullptr || panels == nullptr || tab_index < 0 || tab_index >= panels->GetNumChildren()) {
+        return;
+    }
+
+    Rml::Element* last = find_last_focusable_element(panels->GetChild(tab_index));
+    if (last == nullptr) {
+        for (int i = 0; i < tabs->GetNumChildren(); i++) {
+            tabs->GetChild(i)->SetProperty(Rml::PropertyId::NavUp, Rml::Style::Nav::Auto);
+        }
+        return;
+    }
+
+    Rml::Element* last_row = last->Closest(".config-option");
+    if (last_row == nullptr) {
+        last_row = last->Closest(".control-option");
+    }
+    if (first_target != nullptr) {
+        set_nav_down_for_focusable_elements(
+            last_row != nullptr ? last_row : last,
+            Rml::Property{ Rml::String(first_target), Rml::Unit::STRING });
+    }
+
+    std::string last_id = last->GetId();
+    if (last_id.empty()) {
+        last_id = "config_tab_last_" + std::to_string(tab_index);
+        last->SetId(last_id);
+    }
+    const Rml::Property nav_up{ Rml::String("#") + last_id, Rml::Unit::STRING };
+    for (int i = 0; i < tabs->GetNumChildren(); i++) {
+        tabs->GetChild(i)->SetProperty(Rml::PropertyId::NavUp, nav_up);
+    }
+}
+
 static void set_config_tabset_first_row_nav(int tab_index) {
     const char* target = nullptr;
     if (tab_index == recompui::config_tab_to_index(recompui::ConfigTab::General)) {
@@ -790,6 +867,9 @@ static void set_config_tabset_first_row_nav(int tab_index) {
     }
     else if (tab_index == recompui::config_tab_to_index(recompui::ConfigTab::Sound)) {
         target = "#main_volume_input";
+    }
+    else if (tab_index == recompui::config_tab_to_index(recompui::ConfigTab::Debug)) {
+        target = "#area_index_select";
     }
 
     Rml::ElementTabSet* tabset = recompui::get_config_tabset();
@@ -805,12 +885,30 @@ static void set_config_tabset_first_row_nav(int tab_index) {
             tabs->GetChild(i)->SetProperty(Rml::PropertyId::NavDown, Rml::Style::Nav::Auto);
         }
     }
+    set_config_tabset_last_row_nav(tab_index, target);
+}
+
+// The menu opens with the focus on the tab that is showing: autofocus follows it.
+static void set_config_tabset_autofocus(Rml::ElementTabSet* tabset, int tab_index) {
+    Rml::Element* tabs = recompui::get_child_by_tag(tabset, "tabs");
+    if (tabs == nullptr) {
+        return;
+    }
+    for (int i = 0; i < tabs->GetNumChildren(); i++) {
+        if (i == tab_index) {
+            tabs->GetChild(i)->SetAttribute("autofocus", "");
+        }
+        else {
+            tabs->GetChild(i)->RemoveAttribute("autofocus");
+        }
+    }
 }
 
 class ConfigTabsetListener : public Rml::EventListener {
     void ProcessEvent(Rml::Event& event) override {
         if (event.GetId() == Rml::EventId::Tabchange) {
             int tab_index = event.GetParameter<int>("tab_index", 0);
+            set_config_tabset_autofocus(recompui::get_config_tabset(), tab_index);
             bool in_mod_tab = (tab_index == recompui::config_tab_to_index(recompui::ConfigTab::Mods));
             if (in_mod_tab) {
                 recompui::set_config_tabset_mod_nav();
@@ -920,10 +1018,29 @@ public:
     void bind_config_list_events(Rml::DataModelConstructor &constructor) {
         constructor.BindEventCallback("set_cur_config_index",
             [](Rml::DataModelHandle model_handle, Rml::Event& event, const Rml::VariantList& inputs) {
-                int option_index = inputs.at(0).Get<size_t>();
+                int option_index = inputs.at(0).Get<int>();
                 // watch for mouseout being overzealous during event bubbling, only clear if the event's attached element matches the current
                 if (option_index == -1 && event.GetType() == "mouseout" && event.GetCurrentElement() != event.GetTargetElement()) {
                     return;
+                }
+                if (event.GetId() == Rml::EventId::Focus) {
+                    Rml::Element* option = event.GetTargetElement()->Closest(".config-option");
+                    if (option == nullptr) {
+                        option = event.GetTargetElement();
+                    }
+                    option->ScrollIntoView(Rml::ScrollIntoViewOptions{
+                        Rml::ScrollAlignment::Nearest,
+                        Rml::ScrollAlignment::Nearest
+                    });
+                }
+                if (event.GetId() == Rml::EventId::Focus || event.GetId() == Rml::EventId::Blur) {
+                    Rml::Element* option = event.GetTargetElement()->Closest(".config-option");
+                    if (option != nullptr) {
+                        Rml::Element* title = option->QuerySelector(".config-option__title");
+                        if (title != nullptr) {
+                            title->SetClass("config-option__title--focused", event.GetId() == Rml::EventId::Focus);
+                        }
+                    }
                 }
                 focused_config_option_index = option_index;
                 model_handle.DirtyVariable("cur_config_index");
@@ -956,6 +1073,12 @@ public:
         bind_option(constructor, "hr_option", &new_options.hr_option);
         bind_option(constructor, "msaa_option", &new_options.msaa_option);
         bind_option(constructor, "rr_option", &new_options.rr_option);
+        // Save states are the game's own settings (general.json): they apply as they are picked, without Apply.
+        bind_option(constructor, "save_states_mode", &control_options_context.save_states_mode);
+        bind_option(constructor, "save_state_notifications_mode", &control_options_context.save_state_notifications_mode);
+        bind_option(constructor, "save_state_combo", &control_options_context.save_state_combos[0]);
+        bind_option(constructor, "load_state_combo", &control_options_context.save_state_combos[1]);
+        bind_option(constructor, "next_slot_combo", &control_options_context.save_state_combos[2]);
         bind_option(constructor, "tf_option", &new_options.tf_option);
         bind_option(constructor, "transparency_option", &new_options.transparency_option);
         // The upscaler options only show while Ray Traced Lighting is on.
@@ -1429,8 +1552,6 @@ public:
         bind_option(constructor, "background_input_mode", &control_options_context.background_input_mode);
         bind_option(constructor, "film_grain_mode", &control_options_context.film_grain_mode);
         bind_option(constructor, "rt_debug_keys_mode", &control_options_context.rt_debug_keys_mode);
-        bind_option(constructor, "save_states_mode", &control_options_context.save_states_mode);
-        bind_option(constructor, "save_state_notifications_mode", &control_options_context.save_state_notifications_mode);
         bind_option(constructor, "radio_comm_box_mode", &control_options_context.radio_comm_box_mode);
         bind_option(constructor, "invert_y_axis_mode", &control_options_context.invert_y_axis_mode);
         bind_option(constructor, "analog_camera_invert_mode", &control_options_context.analog_camera_invert_mode);
@@ -1537,6 +1658,7 @@ void recompui::toggle_fullscreen() {
 
 void recompui::set_config_tab(ConfigTab tab) {
     get_config_tabset()->SetActiveTab(config_tab_to_index(tab));
+    set_config_tabset_autofocus(get_config_tabset(), config_tab_to_index(tab));
 }
 
 Rml::ElementTabSet* recompui::get_config_tabset() {
