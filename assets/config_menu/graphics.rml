@@ -877,6 +877,7 @@
                                 value="Off"
                                 id="auto_conv_off"
                                 style="nav-up: #stereo_hud_input; nav-down: #stereo_ghost_contrast_input"
+                                data-style-nav-down="stereo_auto_convergence == 'On' ? '#stereo_comfort_input' : '#stereo_ghost_contrast_input'"
                             />
                             <label class="config-option__tab-label" for="auto_conv_off">Off</label>
                             <input type="radio"
@@ -887,6 +888,7 @@
                                 value="On"
                                 id="auto_conv_on"
                                 style="nav-up: #stereo_hud_input; nav-down: #stereo_comfort_input"
+                                data-style-nav-down="stereo_auto_convergence == 'On' ? '#stereo_comfort_input' : '#stereo_ghost_contrast_input'"
                             />
                             <label class="config-option__tab-label" for="auto_conv_on">On</label>
                         </div>
@@ -925,6 +927,7 @@
                                 max="100"
                                 step="1"
                                 style="flex: 1; margin: 0dp; nav-up: #auto_conv_off; nav-down: #stereo_ghost_floor_input;"
+                                data-style-nav-up="stereo_auto_convergence == 'On' ? '#stereo_comfort_input' : '#auto_conv_off'"
                                 data-value="stereo_ghost_contrast"
                             />
                         </div>

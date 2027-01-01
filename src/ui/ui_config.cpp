@@ -1024,12 +1024,6 @@ public:
                             title->SetClass("config-option__title--focused", event.GetId() == Rml::EventId::Focus);
                         }
                     }
-                    Rml::ElementDocument* document = event.GetTargetElement()->GetOwnerDocument();
-                    Rml::Element* stereo_title = document != nullptr ? document->GetElementById("stereo_mode_title") : nullptr;
-                    if (stereo_title != nullptr) {
-                        bool focused_below_stereo_mode = event.GetId() == Rml::EventId::Focus && option_index >= 30 && option_index <= 38;
-                        stereo_title->SetClass("config-option__title--focused", focused_below_stereo_mode);
-                    }
                 }
                 focused_config_option_index = option_index;
                 model_handle.DirtyVariable("cur_config_index");
