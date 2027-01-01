@@ -22,3 +22,7 @@
 [submodule "Quest64Syms"]
 	path = Quest64Syms
 	url = https://github.com/Rainchus/Quest64Syms
+[submodule "lib/SR-lib"]
+	path = lib/SR-lib
+	url = https://github.com/bo3b/SR-lib.git
+	branch = api_expansion
