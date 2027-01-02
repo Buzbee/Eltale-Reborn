@@ -10,10 +10,10 @@ if (CMAKE_GENERATOR STREQUAL "Xcode")
 endif()
 
 # Use generator expressions to get the absolute path to the bundle
-set(APPS "${BUILD_PREFIX}Quest64Recompiled.app/Contents/MacOS/EltaleReborn-PC")
+set(APPS "${BUILD_PREFIX}EltaleReborn-PC.app/Contents/MacOS/EltaleReborn-PC")
 
 # Set up framework search paths
-set(DIRS "${BUILD_PREFIX}Quest64Recompiled.app/Contents/Frameworks")
+set(DIRS "${BUILD_PREFIX}EltaleReborn-PC.app/Contents/Frameworks")
 
 # Detect if we're using pkgx
 if(PKGX_EXECUTABLE)
