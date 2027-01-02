@@ -443,7 +443,7 @@ jobs:
         run: |
           app=$(basename build-cmake/*.app)
           mv "build-cmake/$app" "$app"
-          lipo -info "$app"/Contents/MacOS/*
+          lipo -info "$app"/Contents/MacOS/EltaleReborn-PC
           zip -r -y "EltaleReborn-macos-universal-${{ needs.prepare.outputs.sha_short }}.zip" "$app"
 
       - name: Upload release artifact
