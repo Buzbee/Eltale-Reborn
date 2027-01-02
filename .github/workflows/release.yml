@@ -365,6 +365,94 @@ jobs:
           archive: false
           if-no-files-found: error
 
+  build-macos:
+    if: github.event_name == 'workflow_dispatch' && !inputs.windows_only
+    name: macOS (universal)
+    needs: prepare
+    # An Intel runner, which builds both halves too: Apple Silicon runners often never pick the job up.
+    runs-on: macos-15-intel
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Get extra dependencies
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ secrets.SF64_REPO_WITH_PAT }}
+          token: ${{ secrets.SF64_RECOMP }}
+          path: sf64-secret
+
+      - name: Prepare Build
+        run: cp -r sf64-secret/quest64.us.z64 ./
+
+      - name: Homebrew Setup
+        run: |
+          # brew fails when it can't link something into its prefix, with the package installed all the same; what
+          # matters is that the tool runs.
+          command -v ninja || brew install ninja || brew link --overwrite ninja
+          ninja --version
+          # These shadow the versions rt64/RmlUi expect and break the link.
+          brew uninstall --ignore-dependencies libpng freetype || true
+
+      # MacPorts supplies clang-18 / ld.lld-18, which the MIPS patches need.
+      - name: MacPorts Setup
+        uses: melusina-org/setup-macports@v1
+        with:
+          parameters: '.github/macos/macports.yaml'
+
+      - name: Build N64Recomp & RSPRecomp
+        run: |
+          git clone https://github.com/Mr-Wiseguy/N64Recomp.git --recurse-submodules N64RecompSource
+          cd N64RecompSource
+          git checkout $N64RECOMP_COMMIT
+          git submodule update --init --recursive
+          cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_MAKE_PROGRAM=ninja -G Ninja -S . -B cmake-build
+          cmake --build cmake-build --config Release --target N64RecompCLI -j $(sysctl -n hw.ncpu)
+          cmake --build cmake-build --config Release --target RSPRecomp -j $(sysctl -n hw.ncpu)
+          cp cmake-build/N64Recomp ..
+          cp cmake-build/RSPRecomp ..
+
+      - name: Run N64Recomp & RSPRecomp
+        run: |
+          chmod +x N64Recomp RSPRecomp
+          ./N64Recomp us.rev0.toml
+          ./RSPRecomp aspMain.toml
+
+      # rt64's Intel shader compiler (dxc-macos) asks for a zlib that isn't on the machine; dyld takes this one from
+      # the folder the build puts on its library path.
+      - name: zlib for the shader compiler
+        run: |
+          mkdir -p lib/rt64/src/contrib/dxc/lib/x64
+          ln -sf /opt/local/lib/libz.dylib lib/rt64/src/contrib/dxc/lib/x64/libz.dylib
+
+      - name: Build Quest64Recompiled
+        run: |
+          cmake -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_MAKE_PROGRAM=ninja -G Ninja -S . -B build-cmake \
+            -DPATCHES_LD=/opt/local/bin/ld.lld-mp-18 \
+            -DCMAKE_AR=/opt/local/bin/llvm-ar-mp-18 \
+            -DPATCHES_C_COMPILER=/opt/local/bin/clang-mp-18 \
+            -DCMAKE_OSX_ARCHITECTURES="x86_64;arm64" \
+            -DCMAKE_OSX_DEPLOYMENT_TARGET="14.0" \
+            -DVCPKG_MANIFEST_MODE=OFF
+          cmake --build build-cmake --config Release --target Quest64Recompiled -j $(sysctl -n hw.ncpu)
+
+      - name: Package .app
+        run: |
+          app=$(basename build-cmake/*.app)
+          mv "build-cmake/$app" "$app"
+          lipo -info "$app"/Contents/MacOS/*
+          zip -r -y "EltaleReborn-macos-universal-${{ needs.prepare.outputs.sha_short }}.zip" "$app"
+
+      - name: Upload release artifact
+        uses: actions/upload-artifact@v7
+        with:
+          path: EltaleReborn-macos-universal-${{ needs.prepare.outputs.sha_short }}.zip
+          archive: false
+          if-no-files-found: error
+
   publish:
     name: Publish rolling release
     needs: [prepare, build-windows, build-linux, build-linux-arm64, build-linux-flatpak]

@@ -239,9 +239,16 @@ target_include_directories(Quest64Recompiled PRIVATE
     ${CMAKE_CURRENT_BINARY_DIR}
 )
 
+# A universal macOS build compiles each file for both architectures at once, and an x86-64
+# -march is an error for the arm64 half, so there it goes to the x86-64 half alone.
+set(X86_MARCH -march=nehalem)
+if(APPLE AND CMAKE_OSX_ARCHITECTURES MATCHES "arm64")
+    set(X86_MARCH "SHELL:-Xarch_x86_64 -march=nehalem")
+endif()
+
 if(CMAKE_SIZEOF_VOID_P EQUAL 8 AND CMAKE_SYSTEM_PROCESSOR MATCHES "x86_64|amd64|AMD64")
     target_compile_options(Quest64Recompiled PRIVATE
-        -march=nehalem
+        "${X86_MARCH}"
         # -march=core2
         # -msse4.1 # added for core2
         -fno-strict-aliasing
